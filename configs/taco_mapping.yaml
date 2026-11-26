@@ -1,0 +1,82 @@
+# TACO (60 categories, official annotations.json) -> Samram AI 8 classes.
+# Keys are TACO category *names* exactly as in annotations.json; prepare_data.py
+# fails if any TACO category is missing here, so nothing is mapped silently.
+# Instance counts are from the official annotations.json (1,500 images, 4,784 objects).
+#
+# Decisions marked AMBIGUOUS are listed in DATASET_DECISIONS.md with the reasoning.
+
+plastic_bottle:
+  - Clear plastic bottle          # 285
+  - Other plastic bottle          # 50
+
+plastic_bag_film:
+  - Plastic film                  # 451
+  - Other plastic wrapper         # 260
+  - Single-use carrier bag        # 61
+  - Crisp packet                  # 39  AMBIGUOUS: often metallised multi-layer film
+  - Garbage bag                   # 31
+  - Six pack rings                # 5   AMBIGUOUS: flexible LDPE, not a bag
+  - Polypropylene bag             # 3
+
+other_plastic:
+  - Other plastic                 # 273
+  - Plastic bottle cap            # 209 AMBIGUOUS: cap, not a bottle
+  - Plastic straw                 # 157
+  - Styrofoam piece               # 112
+  - Disposable plastic cup        # 104
+  - Plastic lid                   # 77
+  - Disposable food container     # 38
+  - Plastic utensils              # 37
+  - Foam food container           # 15
+  - Foam cup                      # 13
+  - Spread tub                    # 9
+  - Squeezable tube               # 7   AMBIGUOUS: often plastic/aluminium laminate
+  - Other plastic container       # 6
+  - Tupperware                    # 4
+  - Other plastic cup             # 2
+
+can_metal:
+  - Drink can                     # 229
+  - Pop tab                       # 99
+  - Metal bottle cap              # 80
+  - Aluminium foil                # 62
+  - Food Can                      # 34
+  - Scrap metal                   # 20
+  - Aerosol                       # 10  AMBIGUOUS: metal, but pressurised/hazardous
+  - Metal lid                     # 10
+
+paper_cardboard:
+  - Other carton                  # 93
+  - Normal paper                  # 82
+  - Paper cup                     # 67  AMBIGUOUS: usually plastic-lined
+  - Corrugated carton             # 64
+  - Drink carton                  # 45  AMBIGUOUS: paper/plastic/aluminium composite
+  - Tissues                       # 42
+  - Meal carton                   # 30
+  - Paper bag                     # 27
+  - Magazine paper                # 12
+  - Wrapping paper                # 12
+  - Egg carton                    # 11
+  - Toilet tube                   # 5
+  - Paper straw                   # 4
+  - Pizza box                     # 3
+  - Plastified paper bag          # 0
+
+glass:
+  - Broken glass                  # 138
+  - Glass bottle                  # 104
+  - Glass cup                     # 6
+  - Glass jar                     # 6
+
+cigarette_butt:
+  - Cigarette                     # 667
+
+other:
+  - Unlabeled litter              # 517 AMBIGUOUS: unidentified litter, makes "other" noisy
+  - Rope & strings                # 29
+  - Shoe                          # 7
+  - Food waste                    # 8
+  - Aluminium blister pack        # 6   AMBIGUOUS: mixed aluminium/plastic
+  - Plastic glooves               # 4   AMBIGUOUS: (TACO's spelling) material varies
+  - Battery                       # 2   hazardous
+  - Carded blister pack           # 1   AMBIGUOUS: mixed paper/plastic

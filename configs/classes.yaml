@@ -1,0 +1,107 @@
+# Samram AI — single source of truth for the 8 waste classes.
+# Used by data preparation, training (data.yaml is generated from this), backend and frontend.
+#
+# recyclability levels:
+#   usually     - widely accepted when clean and sorted
+#   sometimes   - depends on contamination, material type and local buyers
+#   rarely      - technically possible but seldom collected
+#   no          - dispose as general waste
+#
+# Recycling advice is general guidance. Local acceptance in Phnom Penh varies and
+# has not been verified for this project; the app must say so.
+
+version: 1
+
+classes:
+  - id: 0
+    key: plastic_bottle
+    name: Plastic bottle
+    color: "#1F77B4"
+    description: Plastic drink bottles, e.g. water and soft-drink bottles.
+    examples: [water bottle, soda bottle, juice bottle]
+    recyclability: usually
+    recommendation: >-
+      Empty it, remove the cap if possible and keep it separate from food waste.
+      Clean bottles are among the most commonly collected plastics; dirty or
+      crushed-with-food bottles are often rejected.
+
+  - id: 1
+    key: plastic_bag_film
+    name: Plastic bag & film
+    color: "#17BECF"
+    description: Flexible plastic such as bags, wrappers and packaging film.
+    examples: [shopping bag, snack wrapper, cling film, sachet]
+    recyclability: rarely
+    recommendation: >-
+      Reuse bags where possible. Film is rarely recycled because it is light,
+      often dirty and frequently multi-layer; dispose of it as general waste
+      unless a local collection point accepts clean film.
+
+  - id: 2
+    key: other_plastic
+    name: Other plastic
+    color: "#9467BD"
+    description: Rigid plastics that are not bottles, plus styrofoam.
+    examples: [cup, lid, straw, food container, styrofoam box]
+    recyclability: sometimes
+    recommendation: >-
+      Depends on the plastic type and cleanliness. Rinse rigid containers before
+      sorting. Straws, styrofoam and food-soiled containers are usually not
+      recycled and should go to general waste.
+
+  - id: 3
+    key: can_metal
+    name: Can & metal
+    color: "#7F7F7F"
+    description: Drink cans and small metal items.
+    examples: [aluminium can, foil, bottle cap, tin can]
+    recyclability: usually
+    recommendation: >-
+      Empty and keep separate. Aluminium and steel cans have resale value and are
+      commonly collected. Foil is only recyclable when clean.
+
+  - id: 4
+    key: paper_cardboard
+    name: Paper & cardboard
+    color: "#8C564B"
+    description: Paper-based items including cartons and tissues.
+    examples: [cardboard box, paper cup, drink carton, newspaper, tissue]
+    recyclability: sometimes
+    recommendation: >-
+      Dry, clean cardboard and paper are often recyclable. Wet, greasy or
+      food-soiled paper, used tissues and plastic-lined cups or cartons usually
+      are not.
+
+  - id: 5
+    key: glass
+    name: Glass
+    color: "#2CA02C"
+    description: Glass bottles and jars, including broken glass.
+    examples: [beer bottle, glass jar, broken glass]
+    recyclability: sometimes
+    recommendation: >-
+      Whole bottles may be reused or collected. Handle broken glass carefully:
+      wrap it before disposal to protect waste workers.
+
+  - id: 6
+    key: cigarette_butt
+    name: Cigarette butt
+    color: "#FF7F0E"
+    description: Discarded cigarette filters.
+    examples: [cigarette butt, cigarette filter]
+    recyclability: "no"
+    recommendation: >-
+      Not recyclable through normal collection. Make sure it is fully
+      extinguished and put it in a bin; filters contain plastic fibres and
+      chemicals that leach into water.
+
+  - id: 7
+    key: other
+    name: Other
+    color: "#D62728"
+    description: Litter that does not fit the categories above.
+    examples: [food waste, rope, shoe, textile, mixed-material item]
+    recyclability: "no"
+    recommendation: >-
+      Dispose of as general waste. Food waste can be composted where facilities
+      exist. Hazardous items (batteries, electronics) need special handling.

@@ -1,0 +1,61 @@
+taco_id,taco_supercategory,taco_name,instances,target_id,target_key
+0,Aluminium foil,Aluminium foil,62,3,can_metal
+1,Battery,Battery,2,7,other
+2,Blister pack,Aluminium blister pack,6,7,other
+3,Blister pack,Carded blister pack,1,7,other
+4,Bottle,Other plastic bottle,50,0,plastic_bottle
+5,Bottle,Clear plastic bottle,285,0,plastic_bottle
+6,Bottle,Glass bottle,104,5,glass
+7,Bottle cap,Plastic bottle cap,209,2,other_plastic
+8,Bottle cap,Metal bottle cap,80,3,can_metal
+9,Broken glass,Broken glass,138,5,glass
+10,Can,Food Can,34,3,can_metal
+11,Can,Aerosol,10,3,can_metal
+12,Can,Drink can,229,3,can_metal
+13,Carton,Toilet tube,5,4,paper_cardboard
+14,Carton,Other carton,93,4,paper_cardboard
+15,Carton,Egg carton,11,4,paper_cardboard
+16,Carton,Drink carton,45,4,paper_cardboard
+17,Carton,Corrugated carton,64,4,paper_cardboard
+18,Carton,Meal carton,30,4,paper_cardboard
+19,Carton,Pizza box,3,4,paper_cardboard
+20,Cup,Paper cup,67,4,paper_cardboard
+21,Cup,Disposable plastic cup,104,2,other_plastic
+22,Cup,Foam cup,13,2,other_plastic
+23,Cup,Glass cup,6,5,glass
+24,Cup,Other plastic cup,2,2,other_plastic
+25,Food waste,Food waste,8,7,other
+26,Glass jar,Glass jar,6,5,glass
+27,Lid,Plastic lid,77,2,other_plastic
+28,Lid,Metal lid,10,3,can_metal
+29,Other plastic,Other plastic,273,2,other_plastic
+30,Paper,Magazine paper,12,4,paper_cardboard
+31,Paper,Tissues,42,4,paper_cardboard
+32,Paper,Wrapping paper,12,4,paper_cardboard
+33,Paper,Normal paper,82,4,paper_cardboard
+34,Paper bag,Paper bag,27,4,paper_cardboard
+35,Paper bag,Plastified paper bag,0,4,paper_cardboard
+36,Plastic bag & wrapper,Plastic film,451,1,plastic_bag_film
+37,Plastic bag & wrapper,Six pack rings,5,1,plastic_bag_film
+38,Plastic bag & wrapper,Garbage bag,31,1,plastic_bag_film
+39,Plastic bag & wrapper,Other plastic wrapper,260,1,plastic_bag_film
+40,Plastic bag & wrapper,Single-use carrier bag,61,1,plastic_bag_film
+41,Plastic bag & wrapper,Polypropylene bag,3,1,plastic_bag_film
+42,Plastic bag & wrapper,Crisp packet,39,1,plastic_bag_film
+43,Plastic container,Spread tub,9,2,other_plastic
+44,Plastic container,Tupperware,4,2,other_plastic
+45,Plastic container,Disposable food container,38,2,other_plastic
+46,Plastic container,Foam food container,15,2,other_plastic
+47,Plastic container,Other plastic container,6,2,other_plastic
+48,Plastic glooves,Plastic glooves,4,7,other
+49,Plastic utensils,Plastic utensils,37,2,other_plastic
+50,Pop tab,Pop tab,99,3,can_metal
+51,Rope & strings,Rope & strings,29,7,other
+52,Scrap metal,Scrap metal,20,3,can_metal
+53,Shoe,Shoe,7,7,other
+54,Squeezable tube,Squeezable tube,7,2,other_plastic
+55,Straw,Plastic straw,157,2,other_plastic
+56,Straw,Paper straw,4,4,paper_cardboard
+57,Styrofoam piece,Styrofoam piece,112,2,other_plastic
+58,Unlabeled litter,Unlabeled litter,517,7,other
+59,Cigarette,Cigarette,667,6,cigarette_butt

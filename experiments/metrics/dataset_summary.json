@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "split_search_trials": 500,
+  "images_only_annotations": true,
+  "images": {
+    "train": 1050,
+    "val": 300,
+    "test": 150
+  },
+  "objects": {
+    "train": 3328,
+    "val": 934,
+    "test": 522
+  },
+  "excluded_images": 0,
+  "issues": {}
+}

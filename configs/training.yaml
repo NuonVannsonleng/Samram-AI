@@ -1,0 +1,126 @@
+# Samram AI — training and evaluation settings.
+# These are STARTING values. Change them only through a new experiment ID and
+# record the change in EXPERIMENT_LOG.md.
+
+project: samram-ai
+seed: 42
+
+# Paths. In Colab everything persistent lives on Google Drive; the repo is cloned
+# to /content/samram-ai and datasets are copied to fast local disk for training.
+paths:
+  colab_repo: /content/samram-ai
+  colab_local_data: /content/data              # fast but wiped when the runtime ends
+  drive_root: /content/drive/MyDrive/samram-ai  # persistent
+  drive_data: /content/drive/MyDrive/samram-ai/data
+  drive_models: /content/drive/MyDrive/samram-ai/models
+  drive_experiments: /content/drive/MyDrive/samram-ai/experiments
+
+# Experiment ID: <id>_<model>_<data>_<imgsz>_<YYYYMMDD>, e.g. D1_yolov8n_taco_640_20261203
+# Prefixes: C = classification, D = detection, S = segmentation, T = tracking
+experiment_id_format: "{id}_{model}_{data}_{imgsz}_{date}"
+
+splits:
+  train: 0.70
+  val: 0.20
+  test: 0.10
+  group_by: source_image        # crops/frames from one image or video never cross splits
+  local_test_holdout: true      # a Cambodian test subset is never used for training
+  split_search_trials: 500      # seeded shuffles tried; the one closest to target class ratios wins
+  # Cambodian photos are grouped by site/session (filename prefix before the last "_",
+  # e.g. rupp01_0003.jpg -> rupp01) so near-identical shots never cross splits.
+  # A larger test share because this subset answers RQ3.
+  local:
+    train: 0.55
+    val: 0.15
+    test: 0.30
+
+preprocessing:
+  max_image_side: 1280          # TACO originals are ~2448x3264; 1280 keeps D4 (1024 px) meaningful
+  jpeg_quality: 92
+  crop_padding: 0.10            # context added around each box for classification crops
+  crop_min_side: 16             # px in the original image; smaller crops are skipped
+  crop_max_side: 384
+
+# Short run before every full training to catch errors cheaply.
+smoke_test:
+  epochs: 1
+  fraction: 0.1
+
+classification:
+  img_size: 224
+  batch_size: 32
+  num_workers: 2
+  amp: true
+  early_stopping_patience: 7     # epochs without val macro-F1 improvement
+  selection_metric: val_macro_f1 # macro-F1, not accuracy, because classes are imbalanced
+  class_weighted_loss: true      # cross-entropy weighted by inverse class frequency (train split)
+  # Same settings for every architecture so the comparison is fair; only the
+  # architecture and the pretrained/from-scratch choice change.
+  architectures:
+    custom_cnn:
+      pretrained: false
+      epochs: 40
+      optimizer: adam
+      lr: 1.0e-3
+      weight_decay: 1.0e-4
+      dropout: 0.5
+    mobilenet_v2:
+      pretrained: imagenet
+      head_epochs: 5             # stage 1: frozen backbone, train the new classifier head only
+      finetune_epochs: 15        # stage 2: unfreeze the last blocks
+      unfreeze_blocks: 4
+      optimizer: adam
+      head_lr: 1.0e-3
+      finetune_lr: 1.0e-4
+      weight_decay: 1.0e-4
+      dropout: 0.2
+    efficientnet_b0:
+      pretrained: imagenet
+      head_epochs: 5
+      finetune_epochs: 15
+      unfreeze_blocks: 3
+      optimizer: adam
+      head_lr: 1.0e-3
+      finetune_lr: 1.0e-4
+      weight_decay: 1.0e-4
+      dropout: 0.2
+  experiments:
+    C1:    {arch: custom_cnn,      data: taco8}
+    C2:    {arch: mobilenet_v2,    data: taco8}
+    C3:    {arch: efficientnet_b0, data: taco8}
+    C1-TN: {arch: custom_cnn,      data: trashnet6}
+    C2-TN: {arch: mobilenet_v2,    data: trashnet6}
+  augmentation_train_only:
+    horizontal_flip: 0.5
+    rotation_degrees: 15
+    color_jitter: {brightness: 0.2, contrast: 0.2, saturation: 0.2}
+
+# Shared YOLO settings; each experiment overrides only what it is testing.
+yolo_common:
+  epochs: 100
+  patience: 20
+  optimizer: SGD
+  lr0: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  nbs: 64                       # nominal batch: gradients are accumulated to 64, keeping batch-size changes comparable
+  amp: true
+  cache: false                  # Colab free RAM is limited
+  workers: 2
+  save_period: 10               # checkpoint every 10 epochs to Drive
+
+detection:
+  D1: {model: yolov8n.pt, data: taco,          imgsz: 640,  batch: 16, purpose: baseline}
+  D2: {model: yolov8s.pt, data: taco,          imgsz: 640,  batch: 16, purpose: model size vs D1}
+  D3: {model: yolov8n.pt, data: taco_cambodia, imgsz: 640,  batch: 16, purpose: Cambodian data vs D1}
+  D4: {model: yolov8n.pt, data: taco,          imgsz: 1024, batch: 8,  purpose: resolution vs D1}
+
+segmentation:
+  S1: {model: yolov8n-seg.pt, data: taco_cambodia, imgsz: 640, batch: 16, purpose: main segmentation model}
+  S2: {model: yolov8s-seg.pt, data: taco_cambodia, imgsz: 640, batch: 16, purpose: optional size comparison}
+
+evaluation:
+  conf_threshold: 0.25          # for visualisation and app output
+  iou_threshold: 0.7            # NMS
+  map_conf: 0.001               # mAP is computed over all confidences
+  report_cambodian_test_separately: true

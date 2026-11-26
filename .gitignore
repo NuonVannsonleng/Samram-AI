@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets
+.env
+*.env
+!.env.example
+kaggle.json
+roboflow*.key
+
+# Datasets (stored on Google Drive)
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/splits/*.csv
+!data/merged_yolo/*.yaml
+
+# Model weights (stored on Google Drive)
+*.pt
+*.pth
+*.onnx
+models/**
+!models/**/
+!models/**/.gitkeep
+
+# Training runs and large outputs
+runs/
+wandb/
+experiments/predictions/**
+!experiments/predictions/**/
+!experiments/predictions/**/.gitkeep
+*.mp4
+*.avi
+*.mov
+
+# Backend runtime files
+backend/uploads/
+backend/*.db
+*.sqlite3
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
