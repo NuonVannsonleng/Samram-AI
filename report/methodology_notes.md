@@ -72,3 +72,47 @@ Custom CNN layer by layer (input 3×224×224):
 5. *Why pad instead of resizing directly?* Stretching changes the shape of long objects (straws, cigarettes), which is a key visual cue.
 
 Suggested figures: CNN layer table, learning curves for C1 and C2 side by side, both confusion matrices, results table.
+
+---
+
+## Phase 3 — Level 2: Object detection
+
+**Task.** Input: a full scene image. Output: for every litter object, a class, a confidence score and a bounding box.
+
+**Concepts used**
+- *Detection vs classification*: classification gives one label for a centred object; detection must also find *where* and *how many* objects are in a cluttered scene.
+- *Bounding box & IoU*: IoU = overlap area / union area of two boxes. A prediction is a true positive when IoU with a same-class ground-truth box ≥ 0.5.
+- *YOLOv8*: a single network pass (“you only look once”). Backbone (CSPDarknet/C2f) extracts features; neck (FPN+PAN) merges fine and coarse feature maps; an anchor-free head predicts class scores and box coordinates at three scales (strides 8/16/32). Loss = classification (BCE) + box (CIoU + distribution focal loss).
+- *NMS*: removes overlapping duplicate boxes for the same object (keeps the most confident; IoU threshold 0.7).
+- *Precision / recall / AP / mAP*: precision = correct detections / all detections; recall = found objects / all objects. AP = area under the precision–recall curve for one class; mAP = mean over classes. mAP50 uses IoU 0.5; mAP50-95 averages IoU 0.50–0.95 and rewards tight boxes.
+- *Transfer learning*: start from COCO-pretrained YOLOv8 weights; the 80-class head is replaced by our 8 classes.
+
+**Experimental design (controlled comparisons, one factor changed at a time)**
+
+| Run | Model | Data | Img size | Batch | Compared with D1 to measure |
+|---|---|---|---|---|---|
+| D1 | YOLOv8n (3.1 M params with 8 classes) | TACO | 640 | 16 | — (baseline) |
+| D2 | YOLOv8s | TACO | 640 | 16 | model size / accuracy–speed trade-off (RQ2) |
+| D3 | YOLOv8n | TACO + Cambodian | 640 | 16 | effect of local data (RQ3) |
+| D4 | YOLOv8n | TACO | 1024 | 8 | image resolution, esp. small objects |
+
+Shared settings: SGD, lr0 0.01, momentum 0.937, weight decay 5e-4, nominal batch 64 (gradient accumulation keeps D4's effective batch equal), ≤100 epochs, early stopping patience 20 on validation fitness, seed 42, AMP. Training-only augmentation: mosaic (off for last 10 epochs), scale 0.5, translate 0.1, horizontal flip, HSV jitter. Validation/test images are only letterboxed.
+The same validation set selects the checkpoint for every run; final numbers come from the fixed TACO test split and, separately, the Cambodian test split.
+
+**Measured per run:** box mAP50, mAP50-95, precision, recall, per-class AP; COCO AP for small/medium/large objects; error breakdown at confidence 0.25 (background false positives, wrong class, poor localisation, duplicates; recall by object size); batch-1 latency and FPS on GPU and CPU; parameters; model size; training time.
+
+**Status:** pipeline tested locally on CPU with a 30-image sample (training, kill-and-resume, evaluation on both test sets, COCO size AP, error analysis, plots). *Experiments D1–D4 pending in Colab; no detection results exist yet.*
+
+**What to look for when results arrive**
+- D1 vs D2: how much mAP does ~3× more parameters buy, and at what latency cost?
+- D1 vs D3 on the Cambodian test set (RQ3): does local data help on local scenes, without hurting TACO test?
+- D1 vs D4: does 1024 px raise AP-small and cigarette-butt recall (91% of butts are < 0.1% of the image)?
+- Error types: many background FPs → confusion with leaves/stones; many wrong-class FPs → class definitions overlap (e.g. bottle vs other plastic).
+
+**Likely lecturer questions**
+1. *How does YOLO learn to detect objects?* For each grid location it predicts boxes and class scores; the loss compares them with the ground-truth boxes assigned to that location (task-aligned assignment); gradient descent reduces box and class errors over many images.
+2. *Why mAP and not accuracy?* Detection has no fixed number of predictions; accuracy is undefined. AP summarises the precision–recall trade-off over all confidence thresholds.
+3. *Why does D4 use batch 8?* 1024 px images need ~2.5× the memory; nominal batch 64 accumulates gradients so the optimiser sees the same effective batch as D1.
+4. *Isn't the model just pretrained YOLO?* The architecture and COCO weights are Ultralytics'; we built the dataset (class mapping, splits, Cambodian data), fine-tuned it to 8 litter classes, ran controlled experiments and the error analysis.
+
+Suggested figures: D1 training curves, PR curve, normalised confusion matrix, example grid (typical vs hardest), comparison bar chart of mAP50 and latency for D1–D4.

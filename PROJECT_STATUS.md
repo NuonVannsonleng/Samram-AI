@@ -9,7 +9,7 @@ Last updated: 2026-11-26
 | 0 Planning & environment | 1 | Done, pending version pinning |
 | 1 Dataset preparation & EDA | 1 | Code done and tested on a sample; full Colab run pending |
 | 2 Level 1 Classification | 2 | Code done and tested on a sample; Colab training pending |
-| 3 Level 2 Detection | 3–4 | Not started |
+| 3 Level 2 Detection | 3–4 | Code done and tested on a sample; Colab training pending |
 | 4 Level 3 Segmentation & scoring | 5 | Not started |
 | 5 Level 4 Tracking | 6 | Not started |
 | 6 Web application | 7 | Not started |
@@ -49,6 +49,15 @@ Last updated: 2026-11-26
 - [x] Methodology notes: `report/methodology_notes.md`
 - [ ] Run C1 and C2 in Colab (P0); C3, C1-TN, C2-TN if time (student)
 - [ ] Paste results; analyse overfitting, confusion, RQ1
+
+## Phase 3 checklist
+
+- [x] `scripts/yolo_experiments.py`: train (resume from Drive, smoke mode) and evaluate D/S runs — mAP, per-class AP, COCO AP by object size, error analysis, GPU/CPU latency, plots, comparison table
+- [x] Tested locally (CPU, Ultralytics 8.4): 4-epoch training, kill-and-resume, evaluation on TACO and Cambodian test lists
+- [x] `notebooks/02_detection.ipynb`
+- [x] Methodology notes for Phase 3
+- [ ] Run D1 (P0) and D2 (P1) in Colab; D3 when Cambodian data exists (P1); D4 if time (P2)
+- [ ] Choose the detector for the app from measured accuracy and latency
 
 ## Scope
 

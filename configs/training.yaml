@@ -107,7 +107,27 @@ yolo_common:
   amp: true
   cache: false                  # Colab free RAM is limited
   workers: 2
-  save_period: 10               # checkpoint every 10 epochs to Drive
+  save_period: 10               # extra numbered checkpoint every 10 epochs (last.pt is saved every epoch)
+  # Training-only augmentation (Ultralytics defaults, written out so the report can cite them).
+  # Validation/test images are only letterboxed to imgsz.
+  augmentation:
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    flipud: 0.0
+    mosaic: 1.0
+    close_mosaic: 10            # last 10 epochs without mosaic, closer to real test images
+  speed_benchmark_images: 30    # batch-1 latency measured on this many test images
+
+# Matching rules for the error analysis (false positives / missed objects)
+error_analysis:
+  conf: 0.25
+  iou_match: 0.5
+  iou_poor_localisation: 0.1
 
 detection:
   D1: {model: yolov8n.pt, data: taco,          imgsz: 640,  batch: 16, purpose: baseline}
