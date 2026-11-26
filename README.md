@@ -45,7 +45,7 @@ report/         report, figures, slides
 
 ### Google Colab (training)
 
-1. Upload this repository to GitHub (or copy the folder to `MyDrive/samram-ai/repo`).
+1. The notebooks clone https://github.com/NuonVannsonleng/Samram-AI automatically (or copy the folder to `MyDrive/samram-ai/repo` and clear `REPO_URL`).
 2. Open [notebooks/colab_environment_check.ipynb](notebooks/colab_environment_check.ipynb) in Colab.
 3. *Runtime → Change runtime type → T4 GPU*, then run all cells.
 
