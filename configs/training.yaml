@@ -136,8 +136,9 @@ detection:
   D4: {model: yolov8n.pt, data: taco,          imgsz: 1024, batch: 8,  purpose: resolution vs D1}
 
 segmentation:
-  S1: {model: yolov8n-seg.pt, data: taco_cambodia, imgsz: 640, batch: 16, purpose: main segmentation model}
-  S2: {model: yolov8s-seg.pt, data: taco_cambodia, imgsz: 640, batch: 16, purpose: optional size comparison}
+  S1: {model: yolov8n-seg.pt, data: taco,          imgsz: 640, batch: 16, purpose: main segmentation model (TACO only, available now)}
+  S2: {model: yolov8s-seg.pt, data: taco,          imgsz: 640, batch: 16, purpose: optional size comparison vs S1}
+  S3: {model: yolov8n-seg.pt, data: taco_cambodia, imgsz: 640, batch: 16, purpose: + Cambodian data vs S1 (when collected)}
 
 evaluation:
   conf_threshold: 0.25          # for visualisation and app output

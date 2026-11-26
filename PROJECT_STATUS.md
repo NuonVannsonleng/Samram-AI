@@ -10,7 +10,7 @@ Last updated: 2026-11-26
 | 1 Dataset preparation & EDA | 1 | Code done and tested on a sample; full Colab run pending |
 | 2 Level 1 Classification | 2 | Code done and tested on a sample; Colab training pending |
 | 3 Level 2 Detection | 3–4 | Code done and tested on a sample; Colab training pending |
-| 4 Level 3 Segmentation & scoring | 5 | Not started |
+| 4 Level 3 Segmentation & scoring | 5 | Code done and tested on a sample; Colab training pending |
 | 5 Level 4 Tracking | 6 | Not started |
 | 6 Web application | 7 | Not started |
 | 7 Testing & analysis | 8 | Not started |
@@ -58,6 +58,17 @@ Last updated: 2026-11-26
 - [x] Methodology notes for Phase 3
 - [ ] Run D1 (P0) and D2 (P1) in Colab; D3 when Cambodian data exists (P1); D4 if time (P2)
 - [ ] Choose the detector for the app from measured accuracy and latency
+
+## Phase 4 checklist
+
+- [x] `configs/scoring.yaml` + `scripts/scoring.py`: union coverage, exact pixel-centre rasterisation, severity (`max_of_two` default, `original` kept for comparison)
+- [x] `tests/test_scoring.py`: 48 boundary/validation tests, all passing
+- [x] `scripts/evaluate_models.py`: coverage, count and severity vs ground truth (masks vs boxes, RQ4), plots, overlays
+- [x] Segmentation experiments S1 (TACO), S2 (optional), S3 (TACO + Cambodian) in `training.yaml`
+- [x] Tested locally: YOLOv8n-seg training, mask evaluation, coverage on seg and detect models
+- [x] `notebooks/03_segmentation.ipynb`, methodology notes
+- [ ] Run S1 in Colab (P0); S2 / S3 if time / data
+- [ ] Confirm severity rule choice with the lecturer if they have a preference
 
 ## Scope
 

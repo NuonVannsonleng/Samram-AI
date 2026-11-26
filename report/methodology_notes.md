@@ -116,3 +116,44 @@ The same validation set selects the checkpoint for every run; final numbers come
 4. *Isn't the model just pretrained YOLO?* The architecture and COCO weights are Ultralytics'; we built the dataset (class mapping, splits, Cambodian data), fine-tuned it to 8 litter classes, ran controlled experiments and the error analysis.
 
 Suggested figures: D1 training curves, PR curve, normalised confusion matrix, example grid (typical vs hardest), comparison bar chart of mAP50 and latency for D1–D4.
+
+---
+
+## Phase 4 — Level 3: Instance segmentation, coverage and severity
+
+**Task.** Input: a full scene image. Output: a pixel mask per litter object, plus per-image item count, visible coverage (%) and a severity level.
+
+**Concepts used**
+- *Semantic vs instance segmentation*: semantic labels pixels by class only (touching objects merge); instance gives each object its own mask, so objects can be both counted and measured.
+- *YOLOv8-seg*: the detector plus a mask branch. A prototype network predicts 32 image-wide mask patterns; each detection predicts 32 coefficients; its mask is the weighted sum, cropped to its box and thresholded at 0.5. Extra loss: per-pixel binary cross-entropy between predicted and ground-truth masks.
+- *Mask mAP*: AP where IoU is computed between masks instead of boxes.
+
+**Coverage.** coverage = |union of predicted masks| / (image width × height) × 100, on masks at the original image resolution (Ultralytics `retina_masks`). The union counts overlapping pixels once. Ground truth uses the same formula on the annotated polygons. Rasterisation rule: a pixel is inside a shape when its centre is — this keeps areas exact; a drawing routine that also paints boundary pixels inflated a 10×3 px object by ~45% in testing.
+
+**Severity (configs/scoring.yaml).** Coverage level: clean < 2%, moderate 2–<10%, dirty ≥ 10%. Count level (objects with confidence ≥ 0.25): clean 0–2, moderate 3–9, dirty ≥ 10. Final level = the worse of the two (`max_of_two`).
+The first proposal (Clean if coverage < 2% AND count < 3; Moderate if coverage < 10% OR count < 10; else Dirty) rates a photo with 30% coverage and 2 objects as Moderate; it is kept as `rule: original` and a unit test documents the difference. Thresholds are configurable. This is a proposed heuristic describing one photo, not a validated environmental pollution index, and coverage depends on camera distance and angle.
+
+**Unit tests** (`tests/test_scoring.py`, 48 tests, all passing): every threshold boundary (1.999/2.0/9.999/10.0 %, 2/3/9/10 objects), combined cases, the original-rule weakness, invalid inputs (negative, >100%, NaN, non-numeric, non-integer counts), overlapping masks not double-counted, exact areas for squares and tiny objects, clipping at image borders, mask/image shape mismatch.
+
+**Experiments**
+
+| Run | Model | Data | Purpose |
+|---|---|---|---|
+| S1 | YOLOv8n-seg | TACO | main segmentation model (P0) |
+| S2 | YOLOv8s-seg | TACO | model size (optional) |
+| S3 | YOLOv8n-seg | TACO + Cambodian | local data (when collected) |
+
+Same shared YOLO settings, splits and test sets as Phase 3.
+
+**RQ4 evaluation (segmentation vs boxes).** On every test image: ground-truth coverage from annotated polygons; estimated coverage from predicted masks, from predicted boxes of the same model, and from the D1 detector's boxes. Reported: coverage MAE and bias (percentage points), Pearson correlation, pixel IoU of the litter region, plus the inherent box overestimate (ground-truth boxes vs ground-truth masks). Also count MAE/bias and severity agreement with a 3×3 confusion matrix.
+
+**Status:** pipeline tested locally on CPU with the sample dataset (training, mask/box evaluation, coverage, overlays; box-only path with D1). *S1–S3 pending in Colab; no segmentation or coverage results exist yet.* A 5-epoch sample model predicted one huge background mask on two images — a reminder to inspect overlays, not only averages.
+
+**Likely lecturer questions**
+1. *Why use the union of masks?* Overlapping objects would otherwise be counted twice and coverage could exceed 100%.
+2. *Why are boxes worse for coverage?* A box includes background around non-rectangular objects (bottles lying diagonally, bags); the ground-truth box-vs-mask error measures this even for perfect boxes.
+3. *How accurate is your coverage?* Answer with the measured MAE and bias on the test set and the overlay examples; note it measures visible area in the photo, not the physical amount of litter.
+4. *Why these thresholds?* They are the project brief's proposal, chosen for interpretability; they are configurable and not validated against field surveys — a stated limitation.
+5. *What if one big object covers 30%?* Under `max_of_two` it is Dirty because coverage alone reaches the dirty level.
+
+Suggested figures: polygon → mask → coverage illustration, coverage scatter (masks vs boxes vs ground truth), coverage-error bar chart, severity confusion matrix, segmentation overlays.

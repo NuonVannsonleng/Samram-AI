@@ -1,0 +1,25 @@
+# Samram AI — image-based litter severity.
+# A proposed heuristic for one photo, NOT a validated environmental pollution index:
+# it describes what is visible in the frame, not the pollution level of a place.
+
+version: 1
+
+# Only objects detected with at least this confidence are counted and included in coverage.
+conf_threshold: 0.25
+
+# max_of_two (default): severity = worse of the coverage level and the object-count level.
+# original: the first proposal — Clean if coverage < 2% AND count < 3;
+#           Moderate if coverage < 10% OR count < 10; otherwise Dirty.
+#           Kept for comparison: it rates e.g. 30% coverage with 2 objects as Moderate.
+rule: max_of_two
+
+# Coverage = union of all predicted mask pixels / all image pixels x 100 (percent).
+coverage_percent:
+  moderate_from: 2.0    # clean < 2, moderate 2 to < 10
+  dirty_from: 10.0      # dirty >= 10
+
+object_count:
+  moderate_from: 3      # clean 0-2, moderate 3-9
+  dirty_from: 10        # dirty >= 10
+
+levels: [clean, moderate, dirty]
