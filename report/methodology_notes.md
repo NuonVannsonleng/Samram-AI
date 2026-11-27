@@ -202,3 +202,30 @@ Suggested figures: polygon → mask → coverage illustration, coverage scatter 
 6. *Can it run without a GPU?* Answer with the measured CPU FPS; if too slow, process every 2nd frame (T2) or a smaller image size.
 
 Suggested figures: detections-per-frame vs cumulative unique tracks (timeline plot), counts per clip (manual vs tracking vs frame max vs frame sum), sensitivity of `min_track_frames`, one annotated frame with IDs and trails, CPU vs GPU FPS table.
+
+---
+
+## Phase 6 — Web application
+
+**Architecture.** Browser (React + TypeScript, Vite, Tailwind, Leaflet, Chart.js) → FastAPI REST API → YOLO inference and post-processing (Ultralytics) → SQLite database (SQLAlchemy) and media folder → JSON results and annotated images/videos.
+
+**Model serving.** Weights are loaded once when the server starts and warmed up with one dummy prediction, so the first user request is not slow (with the sample model on CPU: ~2.4 s for a cold first request, ~60 ms after warm-up). Photos use the selected segmentation model directly (the Level 1 classifier is an academic experiment and is not in the pipeline). Videos use the detector with ByteTrack from `scripts/tracking.py`, so the app and the Level 4 experiment count in exactly the same way. Video processing is a background job (one worker): the upload returns immediately with status `queued` and the page polls until `done` or `failed`.
+
+**Consistency with the experiments.** Severity, coverage and class information come from the same code and config files as the evaluation (`scripts/scoring.py`, `configs/scoring.yaml`, `configs/classes.yaml`, `configs/tracking.yaml`). Photos are EXIF-rotated and resized to at most 1280 px, the same preprocessing as the training data. The confidence threshold is 0.25 as in the evaluation.
+
+**Database.** `reports` (one per photo/video: media paths, image size, confirmed latitude/longitude and their source, EXIF suggestion, severity, coverage %, item count, inference time in ms, model version, details JSON, UTC timestamp, job status) and `detections` (class, confidence, box as top-left x/y + width/height in pixels, mask area in pixels, simplified polygon, tracking ID and frames seen for videos). Foreign key `detections.report_id → reports.id` with cascade delete; indexes on the fields used for filtering. MySQL is possible by changing `SAMRAM_DATABASE_URL`.
+
+**Location policy.** EXIF GPS is returned as a *suggestion* and stored separately; a report gets a location only when the user confirms it or picks a point on the map. Photos without GPS are never given a position, so the map shows only real, confirmed locations. GPS (0, 0) is treated as a missing fix.
+
+**Statistics.** Computed from the stored records on every request, so the dashboard always matches the database. Hotspots group located reports into ~550 m grid cells. The pages state that uploaded reports are an opportunistic sample, not a measurement of the whole city.
+
+**Model performance page.** Reads only the CSV/JSON/PNG files written by the notebooks to `experiments/`; nothing is typed in. Before the Colab runs it shows "not run yet".
+
+**Testing.** 32 API tests with a fake model (no weights needed): response fields, coverage and severity, persistence, invalid files/sizes/types/coordinates/lines, EXIF rotation, resizing, EXIF GPS suggestion vs confirmed location, filters and pagination, delete, statistics equal to stored records, video job success/failure/restart recovery, the performance file reader, and the real post-processing of Ultralytics outputs (union coverage of overlapping masks, box fallback for detectors, empty results). Manually tested end to end in a browser with the sample models.
+
+**Likely lecturer questions**
+1. *Why load the model at start-up?* Loading takes seconds; per-request loading would make every analysis slow.
+2. *Why a background job for video?* Tracking a 30 s clip can take minutes on a CPU; an HTTP request would time out.
+3. *How do you avoid fake locations?* EXIF is only suggested; saving needs user confirmation; no default or random coordinates are stored.
+4. *Do the dashboard numbers match the database?* Yes — computed from the records on each request; a test checks it.
+5. *Why is the classifier not used in the app?* Detection/segmentation already gives the class for every object; a second classifier would add latency and was a separate research question (RQ1).

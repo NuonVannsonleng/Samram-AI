@@ -15,7 +15,7 @@ Samram AI analyses photos and videos of litter in Phnom Penh. It is built in fou
 
 The levels feed a full-stack app (FastAPI + React) for upload, analysis, mapping and analytics.
 
-> Status: **Phases 1–5 code ready** (data preparation, classification, detection, segmentation and scoring, video tracking and counting). No models have been trained yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> Status: **Phases 1–6 code ready** (data preparation, the four AI levels, and the FastAPI + React web app). No models have been trained yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Waste classes
 
@@ -63,10 +63,53 @@ pip install -r requirements.txt
 python scripts/check_environment.py
 ```
 
+## Web application
+
+FastAPI backend (`backend/`) + React/TypeScript dashboard (`frontend/`). Pages: Overview, Image analysis, Video analysis, Litter map, Analytics, Model performance.
+
+**1. Model weights.** Download the trained weights from `MyDrive/samram-ai/models/` into `models/` (git-ignored), copy `.env.example` to `.env` and set:
+
+```
+SAMRAM_SEG_WEIGHTS=models/segmentation/S1_yolov8n-seg_taco_640_YYYYMMDD.pt
+SAMRAM_DET_WEIGHTS=models/detection/D1_yolov8n_taco_640_YYYYMMDD.pt
+```
+
+Without weights the app still starts; `/api/health` reports the missing model and analysis requests return 503.
+
+**2. Backend** (from the repository root, in the virtual environment):
+
+```powershell
+pip install -r requirements.txt -r backend/requirements.txt
+```
+
+```powershell
+uvicorn app.main:app --app-dir backend --port 8000
+```
+
+API docs: http://127.0.0.1:8000/docs. Data is stored in `backend/data/samram.db` (SQLite) and `backend/media/`.
+
+**3. Frontend** (Node.js 18+):
+
+```powershell
+npm --prefix frontend install
+```
+
+```powershell
+npm --prefix frontend run dev
+```
+
+Open http://localhost:5173. The dev server forwards `/api` and `/media` to the backend.
+
+**4. Model performance page:** copy `experiments/metrics` and `experiments/plots` from the Colab result zips into the repository; the page reads them directly.
+
 ## Tests
 
 ```powershell
-python -m pytest tests -q
+python -m pytest tests backend/tests -q
+```
+
+```powershell
+npm --prefix frontend test
 ```
 
 ## Reproducibility

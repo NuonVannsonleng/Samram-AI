@@ -41,6 +41,8 @@ experiments/predictions/**
 
 # Backend runtime files
 backend/uploads/
+backend/media/
+backend/data/
 backend/*.db
 *.sqlite3
 
@@ -54,3 +56,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local tool settings
+.claude/

@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-27
 
-## Current phase: 6 — Web application (Phases 1–5 code ready; Colab runs pending)
+## Current phase: 7 — Testing and analysis (Phases 1–6 code ready; Colab runs pending)
 
 | Phase | Week | Status |
 |---|---|---|
@@ -12,7 +12,7 @@ Last updated: 2026-11-27
 | 3 Level 2 Detection | 3–4 | Code done and tested on a sample; Colab training pending |
 | 4 Level 3 Segmentation & scoring | 5 | Code done and tested on a sample; Colab training pending |
 | 5 Level 4 Tracking | 6 | Code done and tested on synthetic clips; own clips + manual counts pending |
-| 6 Web application | 7 | Not started |
+| 6 Web application | 7 | Done; tested locally with the sample models; real weights pending |
 | 7 Testing & analysis | 8 | Not started |
 | 8 Report & presentation | 8 | Not started |
 
@@ -80,6 +80,20 @@ Last updated: 2026-11-27
 - [x] `lap` added to requirements (ByteTrack's matching; otherwise Ultralytics auto-installs it and asks for a runtime restart)
 - [ ] Record 8–15 clips, count them by hand **before** running the model (student)
 - [ ] Run T1 in Colab (P0); T2 if time
+
+## Phase 6 checklist
+
+- [x] FastAPI backend (`backend/app`): models loaded and warmed up once at start-up; segmentation model for photos, detector + ByteTrack for videos (background job queue, one worker)
+- [x] Endpoints: `POST /api/predict/image`, `POST /api/predict/video`, `GET /api/reports`, `GET /api/reports/{id}`, `GET /api/stats`, `GET /api/health`, plus `PATCH /api/reports/{id}/location`, `DELETE /api/reports/{id}`, `GET /api/classes`, `GET /api/config`, `GET /api/performance`
+- [x] SQLite via SQLAlchemy: `reports` and `detections` (foreign key with cascade, indexes on media type, status, severity, date, location, report_id, class); conventions and units in `backend/app/core/config.py`
+- [x] Validation: file type (415), size (413), unreadable files (400), video length (400), coordinates and counting line (422), missing model (503), CORS
+- [x] Scoring, classes and tracking reuse `scripts/` (same rules as the experiments); EXIF orientation applied; images resized to 1280 px like the training data
+- [x] Location: EXIF GPS is only a suggestion; saved after the user confirms it or picks a point; no location is ever invented
+- [x] 32 backend tests (`backend/tests`), all passing; 6 frontend unit tests (Vitest)
+- [x] React + TypeScript + Vite + Tailwind frontend: Overview, Image analysis (drag-and-drop, masks/boxes overlay, original vs annotated, detections, recycling advice, location confirmation), Video analysis (job status, tracked video, unique counts per class, optional counting line), Litter map (Leaflet, severity colours, filters, hotspot areas), Analytics (Chart.js), Model performance (reads `experiments/` files only), report detail page
+- [x] Tested end to end locally with the 5-epoch sample S1/D1 models: photo with EXIF GPS → confirm → map marker; video job → H.264 tracked video, same counts as `scripts/tracking.py`; no browser console errors
+- [ ] Run with the real trained weights once notebooks 02–03 are done (student)
+- [ ] Browser file-picker upload not covered by automated tests (the API upload path is)
 
 ## Scope
 
