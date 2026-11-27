@@ -15,7 +15,7 @@ Samram AI analyses photos and videos of litter in Phnom Penh. It is built in fou
 
 The levels feed a full-stack app (FastAPI + React) for upload, analysis, mapping and analytics.
 
-> Status: **Phases 1–6 code ready** (data preparation, the four AI levels, and the FastAPI + React web app). No models have been trained yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> Status: **all 8 phases built** — data preparation, the four AI levels, the web app, final analysis and testing, report and slides. No models have been trained yet, so every result in the report and slides is marked PENDING until the Colab notebooks are run. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Waste classes
 
@@ -101,6 +101,33 @@ npm --prefix frontend run dev
 Open http://localhost:5173. The dev server forwards `/api` and `/media` to the backend.
 
 **4. Model performance page:** copy `experiments/metrics` and `experiments/plots` from the Colab result zips into the repository; the page reads them directly.
+
+## Report and presentation
+
+| File | What it is |
+|---|---|
+| [report/Final_Report.md](report/Final_Report.md) | Report source (edit this) |
+| report/Final_Report.docx / .pdf | Built report: cover, contents, lists of figures and tables, 7 chapters, references, appendices |
+| report/presentation/Samram_AI.pptx | 22 slides with speaker notes ([speaker_notes.md](report/presentation/speaker_notes.md)) |
+| [report/demo_script.md](report/demo_script.md) | 3–5 minute demo video script |
+| [report/defense_questions.md](report/defense_questions.md) | 20 likely lecturer questions with explained answers |
+| [report/test_results.md](report/test_results.md), [report/limitations.md](report/limitations.md) | Testing record; threats to validity |
+
+Yellow **PENDING** markers show every place that needs a measured result or your team's details. To rebuild after editing (needs Node.js; the PDF export needs Microsoft Word/PowerPoint):
+
+```powershell
+npm --prefix report/tools install
+```
+
+```powershell
+node report/tools/build_report.mjs; node report/tools/build_slides.mjs
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File report/tools/export_pdf.ps1 report/Final_Report.docx
+```
+
+Diagrams: `python report/tools/make_diagrams.py`.
 
 ## Final analysis
 

@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-27
 
-## Current phase: 8 — Report and presentation (Phases 1–7 code ready; Colab runs and real results pending)
+## Current phase: all phases built — waiting for the Colab training runs, Cambodian data and the team's details
 
 | Phase | Week | Status |
 |---|---|---|
@@ -14,7 +14,7 @@ Last updated: 2026-11-27
 | 5 Level 4 Tracking | 6 | Code done and tested on synthetic clips; own clips + manual counts pending |
 | 6 Web application | 7 | Done; tested locally with the sample models; real weights pending |
 | 7 Testing & analysis | 8 | Tooling, tests and validity analysis done; final numbers wait for the Colab runs |
-| 8 Report & presentation | 8 | Not started |
+| 8 Report & presentation | 8 | Drafted (report, slides, notes, demo script, defence Q&A); results pending |
 
 ## Phase 0 checklist
 
@@ -106,6 +106,19 @@ Last updated: 2026-11-27
 - [ ] After the Colab runs: copy `experiments/` outputs and classification `test_predictions.csv` files, re-run `python scripts/final_analysis.py --predictions <folder>`, write the RQ answers from `final_results.json`
 - [ ] Run `scripts/e2e_check.py` with the final weights; complete the manual browser checklist
 - [ ] Record the final demonstration video (student)
+
+## Phase 8 checklist
+
+- [x] `report/Final_Report.md` → `.docx` + `.pdf` (46 pages): cover, acknowledgments, abstract, contents, lists of figures/tables, abbreviations, chapters 1–7, 23 references, appendices A–E
+- [x] References checked: only papers and datasets that exist; two uncertain ones (Majchrowska et al. 2022, Thung & Yang 2016) verified online; pLitterStreet author list left for the student to complete
+- [x] Design diagrams (four levels, architecture, data flow, use cases, ERD) and the real dataset figure
+- [x] `report/presentation/Samram_AI.pptx` (22 slides, theme + layouts, speaker notes on every slide) and `speaker_notes.md`
+- [x] `report/demo_script.md` (timed 3–5 min), `report/defense_questions.md` (20 questions, explained answers)
+- [x] Build tools in `report/tools/` (Node: docx 9.0.2, pptxgenjs 3.12.0; Word/PowerPoint export scripts)
+- [ ] Fill every PENDING marker from `experiments/metrics/final_results.json` after the Colab runs; rebuild
+- [ ] Team names, lecturer, date, acknowledgments; Cambodian data numbers; app screenshots; one local waste statistic with source
+- [ ] Ask the lecturer whether a specific report template is required
+- [ ] Record the demo video; rehearse with the defence questions
 
 ## Scope
 
