@@ -1,0 +1,161 @@
+{
+ "run_at": "2026-11-27 07:22 UTC",
+ "api": "http://127.0.0.1:8000",
+ "model": "S1_yolov8n-seg_taco_640_20261126",
+ "image": "taco_b1_000048.jpg",
+ "video": "taco_walk.mp4",
+ "passed": 30,
+ "total": 30,
+ "checks": [
+  {
+   "check": "API reachable and healthy",
+   "passed": true,
+   "detail": "status=ok, database=True"
+  },
+  {
+   "check": "segmentation model loaded",
+   "passed": true,
+   "detail": "S1_yolov8n-seg_taco_640_20261126"
+  },
+  {
+   "check": "8 classes with recycling advice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "statistics endpoint",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "wrong file type rejected (415)",
+   "passed": true,
+   "detail": "Unsupported image type .txt; use .jpeg, .jpg, .png, .webp."
+  },
+  {
+   "check": "unreadable image rejected (400)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "latitude without longitude rejected (422)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "photo analysed (201)",
+   "passed": true,
+   "detail": "133 ms round trip"
+  },
+  {
+   "check": "response has the required fields",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "item count equals number of detections",
+   "passed": true,
+   "detail": "7 items"
+  },
+  {
+   "check": "coverage within 0-100 %",
+   "passed": true,
+   "detail": "41.21%"
+  },
+  {
+   "check": "severity is clean/moderate/dirty",
+   "passed": true,
+   "detail": "dirty"
+  },
+  {
+   "check": "every detection has class, confidence, box, mask area and advice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "boxes inside the image",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "original and annotated images are served",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no location saved without confirmation",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "report persisted and readable",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "location confirmed",
+   "passed": true,
+   "detail": "source=manual"
+  },
+  {
+   "check": "located report listed for the map",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "severity filter includes the report",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "statistics updated consistently",
+   "passed": true,
+   "detail": "reports 0->1, items 0->7"
+  },
+  {
+   "check": "video accepted as a job (202)",
+   "passed": true,
+   "detail": "queued"
+  },
+  {
+   "check": "video processed",
+   "passed": true,
+   "detail": "4 s"
+  },
+  {
+   "check": "unique count equals number of tracks",
+   "passed": true,
+   "detail": "20 tracks"
+  },
+  {
+   "check": "tracking counts no more than the frame sum",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "every track has an ID",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "tracked video is served",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "report 1 deleted",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "report 2 deleted",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "statistics back to the starting values",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

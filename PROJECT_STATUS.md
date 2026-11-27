@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-27
 
-## Current phase: 7 — Testing and analysis (Phases 1–6 code ready; Colab runs pending)
+## Current phase: 8 — Report and presentation (Phases 1–7 code ready; Colab runs and real results pending)
 
 | Phase | Week | Status |
 |---|---|---|
@@ -13,7 +13,7 @@ Last updated: 2026-11-27
 | 4 Level 3 Segmentation & scoring | 5 | Code done and tested on a sample; Colab training pending |
 | 5 Level 4 Tracking | 6 | Code done and tested on synthetic clips; own clips + manual counts pending |
 | 6 Web application | 7 | Done; tested locally with the sample models; real weights pending |
-| 7 Testing & analysis | 8 | Not started |
+| 7 Testing & analysis | 8 | Tooling, tests and validity analysis done; final numbers wait for the Colab runs |
 | 8 Report & presentation | 8 | Not started |
 
 ## Phase 0 checklist
@@ -94,6 +94,18 @@ Last updated: 2026-11-27
 - [x] Tested end to end locally with the 5-epoch sample S1/D1 models: photo with EXIF GPS → confirm → map marker; video job → H.264 tracked video, same counts as `scripts/tracking.py`; no browser console errors
 - [ ] Run with the real trained weights once notebooks 02–03 are done (student)
 - [ ] Browser file-picker upload not covered by automated tests (the API upload path is)
+
+## Phase 7 checklist
+
+- [x] `scripts/final_analysis.py`: the 8 required comparisons → `experiments/metrics/final_comparison.csv`; RQ1–RQ5 evidence, class imbalance, failure analysis, paired bootstrap / McNemar / Wilcoxon tests where per-item data exists → `final_results.json`; figures → `report/figures/`; tables → `report/results/results_tables.md`. Missing runs are marked "pending", never estimated
+- [x] Run now on the real dataset statistics: class imbalance 4.2:1 (other plastic 1,063 vs glass 254 objects), 91% of cigarette butts tiny; figure `fig_dataset_classes_sizes.png`. All 39 comparison rows pending (no trained models yet)
+- [x] Tested on the sample-run metrics (scratch copy) including the statistical tests and every figure
+- [x] `scripts/e2e_check.py`: 30 end-to-end checks against the running server — 30/30 pass with the sample models
+- [x] Start-up tests (no weights / wrong path), restart recovery; 116 automated tests pass in total
+- [x] `report/test_results.md`, `report/limitations.md` (threats to validity, model/data/system limits, ethics)
+- [ ] After the Colab runs: copy `experiments/` outputs and classification `test_predictions.csv` files, re-run `python scripts/final_analysis.py --predictions <folder>`, write the RQ answers from `final_results.json`
+- [ ] Run `scripts/e2e_check.py` with the final weights; complete the manual browser checklist
+- [ ] Record the final demonstration video (student)
 
 ## Scope
 

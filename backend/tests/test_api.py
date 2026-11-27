@@ -356,3 +356,21 @@ def test_model_service_postprocessing_detect_and_empty(settings):
     svc.image_model = _YOLO("segment", res)
     out = svc.predict_image(np.zeros((20, 40, 3), np.uint8))
     assert out.detections == [] and out.coverage_percent == 0.0 and out.coverage_method == "mask"
+
+
+def test_startup_with_missing_weights_file(settings, tmp_path):
+    """A wrong path in .env must not crash the server; health explains the problem."""
+    bad = settings.model_copy(update={"seg_weights": tmp_path / "missing.pt", "det_weights": tmp_path / "missing_det.pt"})
+    with TestClient(create_app(bad)) as c:
+        h = c.get("/api/health").json()
+        assert h["status"] == "degraded"
+        assert "weights not found" in h["models"]["segmentation"]["error"]
+        assert "weights not found" in h["models"]["video"]["error"]
+        assert c.get("/api/stats").status_code == 200  # the rest of the app still works
+
+
+def test_weights_version_names():
+    from app.services.inference import weights_version
+
+    assert weights_version(Path("runs/S1_yolov8n-seg_taco_640_20261203/weights/best.pt")) == "S1_yolov8n-seg_taco_640_20261203"
+    assert weights_version(Path("models/segmentation/S1_x.pt")) == "S1_x"

@@ -1,0 +1,40 @@
+comparison_id,comparison,research_question,baseline,variant,baseline_run,variant_run,metric,higher_is_better,baseline_value,variant_value,difference,relative_change_pct,variant_better,status,notes
+1,Custom CNN vs transfer learning (MobileNetV2),RQ1,C1,C2,,,test_macro_f1,True,,,,,,"pending: C1, C2 not run","Same crops, splits, image size and training budget; only the architecture/pretraining changes."
+1,Custom CNN vs transfer learning (MobileNetV2),RQ1,C1,C2,,,test_accuracy,True,,,,,,"pending: C1, C2 not run","Same crops, splits, image size and training budget; only the architecture/pretraining changes."
+1,Custom CNN vs transfer learning (MobileNetV2),RQ1,C1,C2,,,params_millions,False,,,,,,"pending: C1, C2 not run","Same crops, splits, image size and training budget; only the architecture/pretraining changes."
+1,Custom CNN vs transfer learning (MobileNetV2),RQ1,C1,C2,,,infer_ms_cpu,False,,,,,,"pending: C1, C2 not run","Same crops, splits, image size and training budget; only the architecture/pretraining changes."
+1,Custom CNN vs transfer learning on TrashNet,RQ1,C1-TN,C2-TN,,,test_macro_f1,True,,,,,,"pending: C1-TN, C2-TN not run",External benchmark; TrashNet test accuracy may be optimistic.
+1,Custom CNN vs transfer learning on TrashNet,RQ1,C1-TN,C2-TN,,,test_accuracy,True,,,,,,"pending: C1-TN, C2-TN not run",External benchmark; TrashNet test accuracy may be optimistic.
+2,MobileNetV2 vs EfficientNet-B0,RQ1,C2,C3,,,test_macro_f1,True,,,,,,"pending: C2, C3 not run",
+2,MobileNetV2 vs EfficientNet-B0,RQ1,C2,C3,,,test_accuracy,True,,,,,,"pending: C2, C3 not run",
+2,MobileNetV2 vs EfficientNet-B0,RQ1,C2,C3,,,params_millions,False,,,,,,"pending: C2, C3 not run",
+2,MobileNetV2 vs EfficientNet-B0,RQ1,C2,C3,,,infer_ms_cpu,False,,,,,,"pending: C2, C3 not run",
+3,YOLOv8n vs YOLOv8s,RQ2,D1,D2,,,test_box_map50_95,True,,,,,,"pending: D1, D2 not run",
+3,YOLOv8n vs YOLOv8s,RQ2,D1,D2,,,test_box_map50,True,,,,,,"pending: D1, D2 not run",
+3,YOLOv8n vs YOLOv8s,RQ2,D1,D2,,,latency_ms_cpu,False,,,,,,"pending: D1, D2 not run",
+3,YOLOv8n vs YOLOv8s,RQ2,D1,D2,,,latency_ms_gpu,False,,,,,,"pending: D1, D2 not run",
+3,YOLOv8n vs YOLOv8s,RQ2,D1,D2,,,params_millions,False,,,,,,"pending: D1, D2 not run",
+3,YOLOv8n vs YOLOv8s,RQ2,D1,D2,,,model_size_mb,False,,,,,,"pending: D1, D2 not run",
+4,TACO only vs TACO + Cambodian (detection),RQ3,D1,D3,,,cambodia_box_map50,True,,,,,,"pending: D1, D3 not run",Primary metric: the held-out Cambodian test subset; TACO test checks that nothing was lost.
+4,TACO only vs TACO + Cambodian (detection),RQ3,D1,D3,,,cambodia_box_map50_95,True,,,,,,"pending: D1, D3 not run",Primary metric: the held-out Cambodian test subset; TACO test checks that nothing was lost.
+4,TACO only vs TACO + Cambodian (detection),RQ3,D1,D3,,,test_box_map50,True,,,,,,"pending: D1, D3 not run",Primary metric: the held-out Cambodian test subset; TACO test checks that nothing was lost.
+4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,,,cambodia_mask_map50,True,,,,,,"pending: S1, S3 not run",
+4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,,,cambodia_mask_map50_95,True,,,,,,"pending: S1, S3 not run",
+4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,,,test_mask_map50,True,,,,,,"pending: S1, S3 not run",
+5,Image size 640 vs 1024,RQ2,D1,D4,,,test_box_map50_95,True,,,,,,"pending: D1, D4 not run",D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
+5,Image size 640 vs 1024,RQ2,D1,D4,,,test_coco_ap_small,True,,,,,,"pending: D1, D4 not run",D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
+5,Image size 640 vs 1024,RQ2,D1,D4,,,latency_ms_cpu,False,,,,,,"pending: D1, D4 not run",D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
+5,Image size 640 vs 1024,RQ2,D1,D4,,,latency_ms_gpu,False,,,,,,"pending: D1, D4 not run",D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,mae_coverage,False,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,bias_coverage,,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,pixel_iou,True,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,severity_accuracy,True,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
+7,Frame-by-frame (frame_sum) vs tracking counting,RQ5,frame_sum,tracking,,,count_mae,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
+7,Frame-by-frame (frame_sum) vs tracking counting,RQ5,frame_sum,tracking,,,count_mape,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
+7,Frame-by-frame (frame_sum) vs tracking counting,RQ5,frame_sum,tracking,,,count_bias,,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
+7,Frame-by-frame (frame_max) vs tracking counting,RQ5,frame_max,tracking,,,count_mae,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
+7,Frame-by-frame (frame_max) vs tracking counting,RQ5,frame_max,tracking,,,count_mape,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
+7,Frame-by-frame (frame_max) vs tracking counting,RQ5,frame_max,tracking,,,count_bias,,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
+8,CPU vs GPU inference (D1),RQ2,cpu,gpu,,,latency_ms_batch1,False,,,,,,pending: D1 not evaluated,Colab T4 GPU vs Colab CPU; local CPUs differ.
+8,CPU vs GPU inference (S1),RQ2,cpu,gpu,,,latency_ms_batch1,False,,,,,,pending: S1 not evaluated,Colab T4 GPU vs Colab CPU; local CPUs differ.
+8,CPU vs GPU video tracking (T1),RQ2,cpu,gpu,,,processing_fps,True,,,,,,pending: tracking speed benchmark not run,"Detector + ByteTrack per frame, excluding decoding and drawing."

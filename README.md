@@ -102,6 +102,16 @@ Open http://localhost:5173. The dev server forwards `/api` and `/media` to the b
 
 **4. Model performance page:** copy `experiments/metrics` and `experiments/plots` from the Colab result zips into the repository; the page reads them directly.
 
+## Final analysis
+
+After copying the Colab outputs into `experiments/`:
+
+```powershell
+python scripts/final_analysis.py --predictions <folder with *_test_predictions.csv>
+```
+
+It writes `experiments/metrics/final_comparison.csv`, `final_results.json`, the figures in `report/figures/` and `report/results/results_tables.md`. With the backend running: `python scripts/e2e_check.py --image <photo> --video <clip>`.
+
 ## Tests
 
 ```powershell
