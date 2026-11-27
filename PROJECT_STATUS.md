@@ -1,8 +1,8 @@
 # Project Status
 
-Last updated: 2026-11-26
+Last updated: 2026-11-27
 
-## Current phase: 0 — Planning and environment setup
+## Current phase: 6 — Web application (Phases 1–5 code ready; Colab runs pending)
 
 | Phase | Week | Status |
 |---|---|---|
@@ -11,7 +11,7 @@ Last updated: 2026-11-26
 | 2 Level 1 Classification | 2 | Code done and tested on a sample; Colab training pending |
 | 3 Level 2 Detection | 3–4 | Code done and tested on a sample; Colab training pending |
 | 4 Level 3 Segmentation & scoring | 5 | Code done and tested on a sample; Colab training pending |
-| 5 Level 4 Tracking | 6 | Not started |
+| 5 Level 4 Tracking | 6 | Code done and tested on synthetic clips; own clips + manual counts pending |
 | 6 Web application | 7 | Not started |
 | 7 Testing & analysis | 8 | Not started |
 | 8 Report & presentation | 8 | Not started |
@@ -69,6 +69,17 @@ Last updated: 2026-11-26
 - [x] `notebooks/03_segmentation.ipynb`, methodology notes
 - [ ] Run S1 in Colab (P0); S2 / S3 if time / data
 - [ ] Confirm severity rule choice with the lecturer if they have a preference
+
+## Phase 5 checklist
+
+- [x] `configs/tracking.yaml`: ByteTrack thresholds, 1 s track buffer, `min_track_frames` 3, optional counting line, T1/T2
+- [x] `scripts/tracking.py`: detector + ByteTrack per frame (tracker built explicitly, so always ByteTrack in any Ultralytics 8.x), unique-ID counts with majority-vote class, frame-sum / frame-max baselines, line crossing, errors vs manual counts, `min_track_frames` sensitivity from saved tracks, CPU/GPU speed, annotated video, plots, resume from saved tracks
+- [x] `tests/test_tracking.py`: 28 tests (counting, class vote, line crossing and direction, errors, manual-count file validation, config) — 76 tests total, all passing
+- [x] Tested locally on two synthetic panning clips (COCO yolov8n and the sample D1 model): cache, frame stride, line, CLI, speed benchmark
+- [x] `notebooks/04_tracking.ipynb`, video capture + manual counting rules (DATASET_DECISIONS.md §6), methodology notes
+- [x] `lap` added to requirements (ByteTrack's matching; otherwise Ultralytics auto-installs it and asks for a runtime restart)
+- [ ] Record 8–15 clips, count them by hand **before** running the model (student)
+- [ ] Run T1 in Colab (P0); T2 if time
 
 ## Scope
 

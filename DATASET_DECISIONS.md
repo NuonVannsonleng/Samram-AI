@@ -85,7 +85,25 @@ Augmentation is applied **only during training** (Ultralytics does this automati
 - Generate a version with **no resize** (keep Auto-Orient), **no augmentation**, and **all images in one split** (our script makes the splits).
 - Export as *COCO Segmentation*, unzip to `MyDrive/samram-ai/data/cambodia/` so it contains `_annotations.coco.json` and an `images/` folder (move the images into `images/` if Roboflow puts them next to the JSON).
 
-## 6. Known limitations
+## 6. Video clips (Level 4)
+
+Clips are **test data only**: they are never used to train or tune a model. They measure how well counting works.
+
+**Record**
+- 10–30 s per clip, 1080p at 30 fps (phone default). Landscape or portrait, but keep one orientation per clip.
+- Either walk slowly forward with the camera pointing down at the ground ahead (about 1 step per second), or stand and pan slowly across a scene. Note which one in `notes`.
+- Aim for 8–15 clips from at least 3 different sites, including one clip with no litter and one with many overlapping items.
+- Name files `<site><nn>_<what>.mp4`, e.g. `rupp01_walk.mp4`, `market02_pan.mp4`.
+- Avoid faces and licence plates in focus; do not publish clips that show identifiable people.
+
+**Store**: `MyDrive/samram-ai/data/videos/` (not in Git).
+
+**Count by hand** (before running the model, so the model cannot influence the count): watch each clip twice and fill one row of
+`manual_counts.csv` (template in `data/videos/manual_counts.csv`, copied to Drive by notebook 04):
+`total` = number of different litter items visible at any time; `line_total` only when a counting line is used;
+per-class columns optional (empty = not counted). If two people count, record both; their difference is the human error level.
+
+## 7. Known limitations
 
 - Mapping noise in "Other" and the ambiguous categories above.
 - Classification crops of overlapping objects include parts of neighbouring objects.

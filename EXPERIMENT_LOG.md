@@ -20,7 +20,8 @@ ID format: `<id>_<model>_<data>_<imgsz>_<YYYYMMDD>` (C = classification, D = det
 | S1 | 3 | YOLOv8n-seg | TACO | 640 | main seg model | P0 |
 | S2 | 3 | YOLOv8s-seg | TACO | 640 | vs S1 | P2 |
 | S3 | 3 | YOLOv8n-seg | TACO + Cambodian | 640 | local data vs S1 | P1 |
-| T1 | 4 | best detector + ByteTrack | own clips | — | tracking vs frame counting | P0 |
+| T1 | 4 | best detector (D1/D3) + ByteTrack, every frame | — (own clips are test only) | 640 | tracking vs frame counting | P0 |
+| T2 | 4 | same, every 2nd frame | — | 640 | speed vs accuracy vs T1 | P2 |
 
 All D/S experiments are evaluated on the same fixed test split, with the Cambodian test subset reported separately.
 

@@ -1,0 +1,34 @@
+# Samram AI — Level 4: video tracking and counting (Phase 5).
+# Change values only through a new experiment ID and record it in EXPERIMENT_LOG.md.
+
+# ByteTrack (Zhang et al., 2022). The script builds the tracker from these values itself,
+# so the tracker is always ByteTrack. (Ultralytics 8.4 model.track() defaults to a different
+# tracker, and older versions scale track_buffer by frame rate differently.)
+tracker:
+  tracker_type: bytetrack
+  track_high_thresh: 0.25      # stage 1: detections at or above this are matched to tracks first
+  track_low_thresh: 0.10       # stage 2: weaker detections (0.10-0.25) can only continue existing tracks
+  new_track_thresh: 0.25       # an unmatched detection must reach this to start a new track
+  track_buffer_seconds: 1.0    # a lost track is kept this long, then deleted (converted to frames)
+  match_thresh: 0.8            # maximum matching cost (1 - IoU, fused with score)
+  fuse_score: true
+
+detector:
+  imgsz: 640
+  iou: 0.7                     # NMS
+  # The detector runs at conf = track_low_thresh so ByteTrack's second stage gets low-score boxes.
+
+count_conf: 0.25               # frame-by-frame baseline counts detections at or above this (same as images)
+min_track_frames: 3            # a track must be seen in at least this many processed frames to be counted
+frame_stride: 1                # 1 = every frame; 2 = every second frame (faster, less accurate)
+max_output_side: 1280          # annotated video is downscaled to this
+trail_frames: 20               # centroid trail drawn on the annotated video
+
+# Optional counting line in normalised image coordinates [x1, y1, x2, y2] (0..1).
+# A track is counted once when its box centre crosses the line.
+# Example for walking forward with the phone: litter moves down the frame -> [0.0, 0.75, 1.0, 0.75]
+line: null
+
+experiments:
+  T1: {detector: D1, frame_stride: 1, purpose: main tracking run (best Level 2 detector + ByteTrack)}
+  T2: {detector: D1, frame_stride: 2, purpose: speed vs accuracy (every second frame)}

@@ -157,3 +157,48 @@ Same shared YOLO settings, splits and test sets as Phase 3.
 5. *What if one big object covers 30%?* Under `max_of_two` it is Dirty because coverage alone reaches the dirty level.
 
 Suggested figures: polygon → mask → coverage illustration, coverage scatter (masks vs boxes vs ground truth), coverage-error bar chart, severity confusion matrix, segmentation overlays.
+
+---
+
+## Phase 5 — Level 4: Video tracking and counting
+
+**Task.** Input: a short video. Output: a track ID per object across frames, a per-class count of unique items, an annotated video, and processing speed. Question: how many *different* litter items appear in the clip?
+
+**Why tracking is needed.** A detector works on single frames. A bottle visible for 10 s at 30 fps is detected up to 300 times, so adding frame counts (`frame_sum`) over-counts by orders of magnitude. Taking the busiest frame (`frame_max`) under-counts when the camera moves and the items are never all in view together. Tracking links detections of the same object over time, so each object is counted once.
+
+**Concepts used**
+- *Multi-object tracking by detection*: detect in every frame, then associate detections with existing tracks.
+- *Kalman filter*: predicts each track's next box from its past motion (constant velocity) and corrects the prediction with the matched detection; it bridges short gaps.
+- *IoU association + Hungarian algorithm*: the cost of pairing a track with a detection is 1 − IoU (fused with the detection score); the Hungarian algorithm finds the cheapest one-to-one assignment. Pairs with cost above `match_thresh` (0.8) are rejected.
+- *ByteTrack* (Zhang et al., 2022): associates in two stages. High-score detections (≥ 0.25) are matched first; the remaining tracks are then matched to **low-score** detections (0.10–0.25), which are often partly hidden objects that other trackers discard. Only high-score detections (≥ 0.25) can start a new track. Lost tracks are kept for 1 s (`track_buffer`), then deleted. ByteTrack has no learned weights.
+- *Tracking errors*: an **ID switch / fragmentation** gives one object two IDs (over-count); a **merge** gives two objects one ID (under-count).
+
+**Design decisions**
+- The tracker is built explicitly from `configs/tracking.yaml` instead of `model.track()`: Ultralytics 8.4 defaults to a different tracker, and versions before 8.4 scale the track buffer with frame rate differently. This keeps the method ByteTrack with identical settings in every 8.x version, and gives the raw detections for the frame-by-frame baseline from the same inference.
+- The detector runs at conf 0.10 (ByteTrack's low threshold); the frame-by-frame baselines use conf ≥ 0.25, the same threshold as the image pipeline.
+- A track is counted only if seen in ≥ 3 processed frames (removes one-frame false positives). Its class is the majority vote over its frames (tie → higher summed confidence → lower class ID). This value was fixed before any real clip was processed; the sensitivity table (1–12 frames) is computed afterwards from saved tracks, without re-running the model, and is reported as analysis, not used to pick the value.
+- Optional counting line: a track is counted once when its box centre crosses the line segment (each track at most once, direction recorded).
+- Speed = detector + tracker time per frame, excluding video decoding and drawing; the first 3 frames are excluded as warm-up.
+
+**Evaluation.** Reference = manual count of unique items per clip (recorded before running the model; protocol in DATASET_DECISIONS.md §6). For each method (tracking, frame_sum, frame_max, line): absolute error, % error per clip, and MAE, bias and MAPE over clips. Per-class errors where per-class manual counts exist. Speed on T4 GPU and on CPU. With fewer than ~10 clips every clip is reported individually and conclusions are stated cautiously. Clips are test data only.
+
+**Experiments**
+
+| Run | Detector | Frames | Purpose |
+|---|---|---|---|
+| T1 | best Level 2 detector (D3 if trained, else D1) | every frame | main result (P0) |
+| T2 | same | every 2nd frame | speed vs accuracy (P2) |
+
+**Unit tests** (`tests/test_tracking.py`, 28 tests): one object over 300 frames counts once; min-frames filter; majority vote and tie-breaks; line crossing up/down, outside the segment, at the end point, touching without crossing, back-and-forth counted once, direction convention; error metrics including a 0-item clip; manual-count file validation (missing total, decimals, duplicates, class columns not adding up); config validation.
+
+**Status:** pipeline tested locally on CPU with two synthetic panning clips made from still images (pipeline checks only, not results). *No real clips recorded or counted yet; T1/T2 pending in Colab.*
+
+**Likely lecturer questions**
+1. *Why not just count detections in each frame?* The same object appears in many frames; the frame-sum vs tracking comparison measures exactly this.
+2. *What does ByteTrack add over simple IoU matching?* Motion prediction (Kalman filter) and the second matching stage with low-score boxes, which keeps partly hidden objects on the same ID.
+3. *What happens when the camera moves?* Everything in the frame moves together; ByteTrack's constant-velocity Kalman filter copes with smooth, slow motion, which is why the capture protocol asks for slow walking or panning. Fast or shaky motion causes ID switches (over-count).
+4. *How do you know the count is right?* Only by comparison with the manual count, reported per clip with MAE and bias; human counting is itself imperfect, so a second counter's difference is the noise floor.
+5. *Why min 3 frames?* A fixed, simple rule against one-frame false positives; the sensitivity table shows how much the result depends on it.
+6. *Can it run without a GPU?* Answer with the measured CPU FPS; if too slow, process every 2nd frame (T2) or a smaller image size.
+
+Suggested figures: detections-per-frame vs cumulative unique tracks (timeline plot), counts per clip (manual vs tracking vs frame max vs frame sum), sensitivity of `min_track_frames`, one annotated frame with IDs and trails, CPU vs GPU FPS table.

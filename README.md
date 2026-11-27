@@ -15,7 +15,7 @@ Samram AI analyses photos and videos of litter in Phnom Penh. It is built in fou
 
 The levels feed a full-stack app (FastAPI + React) for upload, analysis, mapping and analytics.
 
-> Status: **Phases 1–4 code ready** (data preparation, classification, detection, segmentation and scoring). No models have been trained yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> Status: **Phases 1–5 code ready** (data preparation, classification, detection, segmentation and scoring, video tracking and counting). No models have been trained yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Waste classes
 

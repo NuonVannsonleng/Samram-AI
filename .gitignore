@@ -19,6 +19,7 @@ data/**
 !data/**/.gitkeep
 !data/splits/*.csv
 !data/merged_yolo/*.yaml
+!data/videos/manual_counts.csv
 
 # Model weights (stored on Google Drive)
 *.pt
