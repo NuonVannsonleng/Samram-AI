@@ -534,6 +534,7 @@ def per_class_figure(pcf: dict | None, imbalance: dict | None, out: Path, made: 
     sc = ax.scatter(x, y, c=[imbalance["tiny_share_percent"][k] for k in keys], cmap="viridis_r", s=60)
     for k, xi, yi in zip(keys, x, y):
         ax.annotate(k, (xi, yi), textcoords="offset points", xytext=(5, 3), fontsize=8)
+    ax.margins(x=0.18, y=0.1)  # room for the class labels
     fig.colorbar(sc, label="% tiny objects")
     ax.set_xlabel("training instances")
     ax.set_ylabel("test AP50 (D1)")

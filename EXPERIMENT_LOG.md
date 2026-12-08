@@ -44,4 +44,52 @@ All D/S experiments are evaluated on the same fixed test split, with the Cambodi
 
 ## Runs
 
-_No runs yet._
+All runs on Google Colab (Tesla T4 GPU), seed 42, settings from `configs/training.yaml`. Numbers from
+`experiments/metrics/*.csv` (copied from the notebook result zips on 2026-12-08). Test = TACO test split
+(150 images / 517 crops) unless stated.
+
+### Dataset (notebook 00, 2026-11-28)
+- TACO: 1,500 images, 4,784 objects → 8 classes; split 1,050 / 300 / 150 images; crops 3,251 / 914 / 517
+  (102 objects too small for a crop, 114 multi-part objects merged). TrashNet: 1,769 / 505 / 253.
+- Validation: **not VALID** — 1 image file with identical content appears in two splits (TACO duplicate).
+  Affects at most 1 of 150 test images; documented in report §6.1 and limitations.md.
+
+### C2_mobilenet_v2_taco8_224_20261129
+- MobileNetV2, ImageNet; 5 epochs head + 15 fine-tuning (best epoch 17); 6.7 min; 2.23 M params.
+- Val macro-F1 0.623 · test accuracy 0.607 · **test macro-F1 0.587** · CPU 32.2 ms/crop.
+- Observation: clear overfitting in fine-tuning (train acc 0.92 vs val 0.65; val loss rising after epoch ~8).
+
+### C3_efficientnet_b0_taco8_224_20261129
+- EfficientNet-B0, ImageNet; 20 epochs (best 12); 6.8 min; 4.02 M params.
+- Val macro-F1 0.688 · test accuracy 0.698 · **test macro-F1 0.674** · CPU 34.4 ms/crop.
+- Weakest classes: glass F1 0.45 (confused with other / cigarette butt), other 0.52, paper & cardboard 0.53.
+
+### C1-TN_custom_cnn_trashnet6_224_20261129
+- Custom CNN from scratch on TrashNet; 40 epochs (best 36); 10.3 min.
+- Test accuracy 0.668 · **test macro-F1 0.642** · CPU 80.7 ms/image.
+
+### C2-TN_mobilenet_v2_trashnet6_224_20261129
+- MobileNetV2, ImageNet, on TrashNet; 20 epochs (best 17); 4.8 min.
+- Test accuracy 0.850 · **test macro-F1 0.832** · CPU 24.1 ms/image.
+
+### C1 (custom CNN on TACO crops)
+- **Missing from the exported results** (lost from the notebook's local CSV after a Colab restart).
+  Re-run notebook 01: a finished run reloads from Drive.
+
+### D1_yolov8n_taco_640_20261201
+- YOLOv8n (COCO), 640 px, batch 16; 93 epochs (best 65, early stop); 50 min; 3.14 M params.
+- **Test mAP50 0.181 · mAP50-95 0.122** · P 0.253 · R 0.244 · COCO AP small 0.094 / medium 0.082 / large 0.194.
+- Latency batch 1: GPU 12.3 ms, CPU 95.4 ms.
+- Errors (conf 0.25): FP 48% wrong class, 41% background; recall tiny 4.1%, small 22.0%, medium 42.7%, large 42.9%.
+
+### D2_yolov8s_taco_640_20261201
+- YOLOv8s (COCO), 640 px; 46 epochs (best 26, early stop); 26 min; 11.14 M params.
+- **Test mAP50 0.190 · mAP50-95 0.130** · AP small 0.077 · GPU 14.4 ms, CPU 226.6 ms.
+
+### D4_yolov8n_taco_1024_20261201
+- YOLOv8n, 1,024 px, batch 8 (nbs 64); 93 epochs (best 54); 83 min.
+- **Test mAP50 0.222 · mAP50-95 0.159** · AP small 0.109 · GPU 16.7 ms, CPU 210.8 ms.
+- Largest gains on tiny-object classes (cigarette butt AP50 0.025 → 0.069, glass 0.013 → 0.070).
+
+### Pending
+D3 (needs Cambodian data), S1–S3 (notebook 03), T1/T2 (notebook 04 + clips), C1 (re-export).

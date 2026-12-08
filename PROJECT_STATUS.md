@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-27
 
-## Current phase: all phases built — waiting for the Colab training runs, Cambodian data and the team's details
+## Current phase: results coming in — notebooks 00–02 done (C2, C3, C1-TN, C2-TN, D1, D2, D4); C1 re-export, segmentation (03), tracking (04) and Cambodian data pending
 
 | Phase | Week | Status |
 |---|---|---|

@@ -62,3 +62,6 @@ desktop.ini
 
 # Office lock files
 ~$*
+
+# Colab result zips (extract into experiments/ instead)
+phase*_outputs.zip

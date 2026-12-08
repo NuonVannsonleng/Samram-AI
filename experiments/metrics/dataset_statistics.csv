@@ -1,9 +1,9 @@
 class_id,key,name,instances_total,instances_train,instances_val,instances_test,images_train,images_val,images_test,crops_train,crops_val,crops_test,size_tiny,size_small,size_medium,size_large
-0,plastic_bottle,Plastic bottle,335,235,64,36,175,55,33,0,0,0,27,130,134,44
-1,plastic_bag_film,Plastic bag & film,850,570,151,129,365,97,60,0,0,0,78,358,313,101
-2,other_plastic,Other plastic,1063,742,213,108,456,131,73,0,0,0,315,407,274,67
-3,can_metal,Can & metal,544,369,115,60,192,68,26,0,0,0,135,214,167,28
-4,paper_cardboard,Paper & cardboard,497,343,105,49,240,76,31,0,0,0,34,171,209,83
-5,glass,Glass,254,179,43,32,67,22,6,0,0,0,113,74,54,13
-6,cigarette_butt,Cigarette butt,667,464,150,53,166,43,18,0,0,0,610,49,7,1
-7,other,Other,574,426,93,55,229,56,28,0,0,0,303,197,64,10
+0,plastic_bottle,Plastic bottle,335,235,64,36,175,55,33,235,64,36,27,130,134,44
+1,plastic_bag_film,Plastic bag & film,850,570,151,129,365,97,60,570,151,129,78,358,313,101
+2,other_plastic,Other plastic,1063,742,213,108,456,131,73,733,211,107,315,407,274,67
+3,can_metal,Can & metal,544,369,115,60,192,68,26,366,114,60,135,214,167,28
+4,paper_cardboard,Paper & cardboard,497,343,105,49,240,76,31,343,105,49,34,171,209,83
+5,glass,Glass,254,179,43,32,67,22,6,176,43,32,113,74,54,13
+6,cigarette_butt,Cigarette butt,667,464,150,53,166,43,18,411,133,52,610,49,7,1
+7,other,Other,574,426,93,55,229,56,28,417,93,52,303,197,64,10

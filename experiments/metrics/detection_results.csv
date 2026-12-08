@@ -1,0 +1,4 @@
+run,exp_id,task,model,data,imgsz,batch,epochs_run,best_epoch,train_minutes,params_millions,model_size_mb,gpu,test_box_map50,test_box_map50_95,test_box_precision,test_box_recall,test_coco_ap,test_coco_ap50,test_coco_ap_small,test_coco_ap_medium,test_coco_ap_large,test_coco_ar100,test_images,latency_ms_gpu,latency_ms_cpu,fps_gpu,fps_cpu
+D1_yolov8n_taco_640_20261201,D1,detect,yolov8n,taco,640,16,93,65,49.9,3.14,6.2,Tesla T4,0.1813,0.1221,0.2531,0.2441,0.1089,0.1562,0.0942,0.0819,0.1943,0.2933,150,12.26,95.39,81.6,10.48
+D2_yolov8s_taco_640_20261201,D2,detect,yolov8s,taco,640,16,46,26,26.1,11.14,21.5,Tesla T4,0.1899,0.1299,0.2284,0.2855,0.1029,0.1479,0.0766,0.1029,0.1616,0.2981,150,14.42,226.55,69.3,4.41
+D4_yolov8n_taco_1024_20261201,D4,detect,yolov8n,taco,1024,8,93,54,83.0,3.14,6.2,Tesla T4,0.222,0.1591,0.2899,0.2638,0.141,0.1909,0.1085,0.0916,0.2366,0.3539,150,16.65,210.8,60.1,4.74

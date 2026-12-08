@@ -15,7 +15,7 @@ Samram AI analyses photos and videos of litter in Phnom Penh. It is built in fou
 
 The levels feed a full-stack app (FastAPI + React) for upload, analysis, mapping and analytics.
 
-> Status: **all 8 phases built** — data preparation, the four AI levels, the web app, final analysis and testing, report and slides. No models have been trained yet, so every result in the report and slides is marked PENDING until the Colab notebooks are run. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> Status: **all 8 phases built; first results in** (classification and detection measured, see EXPERIMENT_LOG.md) — data preparation, the four AI levels, the web app, final analysis and testing, report and slides. Segmentation, tracking and the Cambodian data are still to run; results not yet measured are marked PENDING in the report and slides. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Waste classes
 

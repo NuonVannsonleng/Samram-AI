@@ -1,7 +1,7 @@
 {
   "seed": 42,
   "split_search_trials": 500,
-  "images_only_annotations": true,
+  "images_only_annotations": false,
   "images": {
     "train": 1050,
     "val": 300,
@@ -13,5 +13,9 @@
     "test": 522
   },
   "excluded_images": 0,
-  "issues": {}
+  "issues": {
+    "crop_too_small": 102,
+    "polygon_merged": 114,
+    "polygon_single": 4670
+  }
 }

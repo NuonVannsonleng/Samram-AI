@@ -1,0 +1,5 @@
+run,exp_id,arch,data,pretrained,num_classes,smoke,train_images,val_images,test_images,epochs_run,best_epoch,train_minutes,device,gpu,params_millions,model_size_mb,infer_ms_device,infer_ms_cpu,val_macro_f1,test_accuracy,test_macro_precision,test_macro_recall,test_macro_f1,torch
+C2_mobilenet_v2_taco8_224_20261129,C2,mobilenet_v2,taco8,imagenet,8,False,3251,914,517,20,17,6.67,cuda,Tesla T4,2.234,8.76,8.12,32.17,0.6226,0.6074,0.5938,0.5882,0.5865,2.14.1+cu130
+C3_efficientnet_b0_taco8_224_20261129,C3,efficientnet_b0,taco8,imagenet,8,False,3251,914,517,20,12,6.77,cuda,Tesla T4,4.018,15.61,9.0,34.41,0.6876,0.6983,0.6889,0.68,0.674,2.14.1+cu130
+C1-TN_custom_cnn_trashnet6_224_20261129,C1-TN,custom_cnn,trashnet6,none,6,False,1769,505,253,40,36,10.29,cuda,Tesla T4,1.207,4.63,2.25,80.74,0.6465,0.668,0.6594,0.6559,0.6419,2.14.1+cu130
+C2-TN_mobilenet_v2_trashnet6_224_20261129,C2-TN,mobilenet_v2,trashnet6,imagenet,6,False,1769,505,253,20,17,4.83,cuda,Tesla T4,2.232,8.75,7.01,24.09,0.9079,0.8498,0.8296,0.8378,0.8315,2.14.1+cu130

@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "error_counts": {
+    "duplicate_content_across_splits": 1
+  },
+  "errors": [
+    "[duplicate_content_across_splits] 1 identical files appear in different splits"
+  ],
+  "warnings": [],
+  "counts": {
+    "crops_test": 517,
+    "crops_train": 3251,
+    "crops_val": 914,
+    "images_test.txt": 150,
+    "images_train_taco.txt": 1050,
+    "images_val.txt": 300,
+    "polygon_rows": 4784,
+    "previews": 8
+  }
+}

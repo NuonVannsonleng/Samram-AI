@@ -53,6 +53,8 @@ from `experiments/metrics/final_results.json`.
 
 ## 2. Model limitations
 
+- **Measured:** D1 found 4.1% of tiny objects and 22% of small ones, against 43% of medium and large ones; cigarette butt and glass recall were 1.9% and 3.1%. 48% of its false positives were the right object with the wrong class.
+
 - **Tiny objects**: 91% of cigarette butts and 44% of glass objects cover less than 0.1% of the image.
   Detection at 640 px struggles with them; D4 (1024 px) tests whether resolution helps.
 - **Class imbalance**: 4.2:1 between the most frequent class (other plastic, 1,063 objects) and the least
@@ -66,6 +68,8 @@ from `experiments/metrics/final_results.json`.
 - **CPU speed**: the app runs on a laptop CPU. Video processing is slower than real time for long clips.
 
 ## 3. Data limitations
+
+- **One duplicated image across splits (measured).** The validator of the full run found one image file with identical content in two splits. TACO likely contains the same photo twice under different names. It can affect at most one of 150 test images; a hash-based de-duplication before splitting would remove it.
 
 - TACO: 1,500 images; licence CC BY 4.0. Annotations are crowd-sourced and contain inconsistencies.
 - TrashNet: single objects on a white background, so it is an easy benchmark. Several photos of the same object

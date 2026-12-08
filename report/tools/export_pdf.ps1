@@ -5,6 +5,7 @@ param([Parameter(Mandatory = $true)][string]$Docx)
 
 $path = (Resolve-Path $Docx).Path
 $pdf = [System.IO.Path]::ChangeExtension($path, ".pdf")
+$before = @(Get-Process WINWORD -ErrorAction SilentlyContinue | ForEach-Object Id)
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
 $word.DisplayAlerts = 0
@@ -23,5 +24,10 @@ try {
 }
 finally {
     try { $word.Quit() } catch { }
-    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($word) | Out-Null
+    try { [System.Runtime.InteropServices.Marshal]::ReleaseComObject($word) | Out-Null } catch { }
+    # If Word dropped the connection it keeps running hidden and locks the file: stop only the
+    # Word process this script started (never one the user already had open).
+    Start-Sleep -Seconds 2
+    Get-Process WINWORD -ErrorAction SilentlyContinue | Where-Object { $before -notcontains $_.Id -and $_.MainWindowHandle -eq 0 } |
+        Stop-Process -Force -ErrorAction SilentlyContinue
 }

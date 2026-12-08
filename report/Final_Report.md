@@ -17,7 +17,7 @@ We acknowledge the creators of the open datasets used in this work: the TACO dat
 
 # Abstract {front}
 
-Visible litter on streets, markets and riverbanks is a daily environmental problem in Phnom Penh, but there is little data on where it accumulates and what it consists of. This project, Samram AI, builds and evaluates a computer vision system that analyses photos and short videos of litter. The work is organised as four progressive AI levels, each answering a harder question: image classification of single litter objects (a custom convolutional neural network trained from scratch compared with transfer learning from MobileNetV2 and EfficientNet-B0), object detection with YOLOv8, instance segmentation with YOLOv8-seg to measure the share of the image covered by litter and derive a severity level, and multi-object tracking with ByteTrack to count each litter item in a video only once. Models are trained on the public TACO dataset, mapped from 60 to 8 waste classes, and complemented by a locally collected Cambodian dataset that is used to test whether local data improves performance in Cambodian scenes. All data splits are group-aware to prevent leakage, and every experiment is logged with a fixed seed and configuration. The trained models are deployed in a full-stack web application (FastAPI and React) with image and video analysis, a map of user-confirmed report locations, an analytics dashboard and a page that displays the measured experiment results. [[PENDING: two or three sentences with the main measured results — classification macro-F1 of the best model vs the custom CNN, detection mAP50 and mAP50-95 of the chosen model, coverage error of masks vs boxes, and counting error of tracking vs frame-by-frame counting — taken from experiments/metrics/final_results.json.]] The report discusses the limitations of the data, the metrics and the severity heuristic, and outlines how the system could support community clean-up efforts in Cambodia.
+Visible litter on streets, markets and riverbanks is a daily environmental problem in Phnom Penh, but there is little data on where it accumulates and what it consists of. This project, Samram AI, builds and evaluates a computer vision system that analyses photos and short videos of litter. The work is organised as four progressive AI levels, each answering a harder question: image classification of single litter objects (a custom convolutional neural network trained from scratch compared with transfer learning from MobileNetV2 and EfficientNet-B0), object detection with YOLOv8, instance segmentation with YOLOv8-seg to measure the share of the image covered by litter and derive a severity level, and multi-object tracking with ByteTrack to count each litter item in a video only once. Models are trained on the public TACO dataset, mapped from 60 to 8 waste classes, and complemented by a locally collected Cambodian dataset that is used to test whether local data improves performance in Cambodian scenes. All data splits are group-aware to prevent leakage, and every experiment is logged with a fixed seed and configuration. The trained models are deployed in a full-stack web application (FastAPI and React) with image and video analysis, a map of user-confirmed report locations, an analytics dashboard and a page that displays the measured experiment results. On TrashNet, transfer learning raised the test macro-F1 from 0.642 (CNN trained from scratch) to 0.832, and on TACO litter crops EfficientNet-B0 reached 0.674 against 0.587 for MobileNetV2. The YOLOv8n detector reached a test mAP50 of 0.181; a larger input (1,024 px) raised it to 0.222 at 2.2 times the CPU latency, while the larger YOLOv8s model gained less than 0.01. Tiny objects such as cigarette butts and glass fragments were almost never detected. [[PENDING: coverage (RQ4) and counting (RQ5) results, and the custom CNN on TACO crops.]] The report discusses the limitations of the data, the metrics and the severity heuristic, and outlines how the system could support community clean-up efforts in Cambodia.
 
 **Keywords:** computer vision, deep learning, litter detection, YOLOv8, instance segmentation, ByteTrack, transfer learning, Cambodia
 
@@ -485,19 +485,51 @@ Two properties of the data shape every later result:
 
 TACO also contains no image without litter, so false alarms on clean ground can only be measured on the Cambodian clean scenes.
 
+For Level 1, 4,682 object crops were cut from the boxes (3,251 train / 914 validation / 517 test). 102 objects were too small for a useful crop (shorter side under 16 px) and were skipped, and 114 objects drawn as several separate polygon parts were merged into one outline. TrashNet was split 1,769 / 505 / 253 images.
+
+The dataset validator reported one problem in the full run: one image file has identical content in two different splits. TACO most likely contains the same photo twice under two names, and our split is made by file. With 150 test images, this can affect at most one test image (0.7%). We report it rather than hide it; a hash-based de-duplication step before splitting would remove it in a future run.
+
 [[PENDING: Cambodian dataset statistics — images, objects per class, sites, and split counts.]]
 
 ## 6.2 Classification Results (RQ1)
 
-Table: Level 1 test results (TACO crops, 8 classes)
+Table: Level 1 test results (TACO crops, 8 classes, 517 test crops; trained on a T4 GPU)
 
-| Run | Model | Params (M) | Val macro-F1 | Test accuracy | Test macro-F1 | CPU ms / image |
+| Run | Model | Params (M) | Epochs (best) | Val macro-F1 | Test accuracy | Test macro-F1 | CPU ms / image |
+|---|---|---|---|---|---|---|---|
+| C1 | Custom CNN (scratch) | 1.21 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
+| C2 | MobileNetV2 (ImageNet) | 2.23 | 20 (17) | 0.623 | 0.607 | 0.587 | 32.2 |
+| C3 | EfficientNet-B0 (ImageNet) | 4.02 | 20 (12) | 0.688 | 0.698 | 0.674 | 34.4 |
+
+[[PENDING: the C1 row. Its result was not in the exported files after a Colab restart; re-running notebook 01 restores it from Google Drive.]]
+
+Table: External benchmark: TrashNet (6 classes, 253 test images)
+
+| Run | Model | Epochs (best) | Training time | Test accuracy | Test macro-F1 | CPU ms / image |
 |---|---|---|---|---|---|---|
-| C1 | Custom CNN | 1.21 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
-| C2 | MobileNetV2 | 2.23 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
-| C3 | EfficientNet-B0 | 4.02 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
+| C1-TN | Custom CNN (scratch) | 40 (36) | 10.3 min | 0.668 | 0.642 | 80.7 |
+| C2-TN | MobileNetV2 (ImageNet) | 20 (17) | 4.8 min | 0.850 | 0.832 | 24.1 |
 
-[[PENDING: paired bootstrap 95% CI of the macro-F1 difference C2 − C1 and the McNemar p-value (final_results.json → classification_tests); TrashNet results C1-TN / C2-TN; confusion matrices and training curves from experiments/plots/; discussion of overfitting (train vs validation curves) and the most confused class pairs.]]
+On TrashNet, transfer learning raised the test macro-F1 by 0.190 (from 0.642 to 0.832, +29.5%). It also used half the epochs and less than half the training time, and was faster on CPU: MobileNetV2's depthwise separable convolutions need fewer operations than our plain 3 × 3 convolutions. On the harder TACO crops, EfficientNet-B0 beat MobileNetV2 by 0.087 macro-F1 (0.674 vs 0.587). It has 80% more parameters but was only 7% slower on CPU.
+
+![Test macro-F1 and accuracy of the classification runs](figures/fig_rq1_classification.png)
+
+**Per class (C3, test F1):**
+- Best: cigarette butt 0.83, other plastic 0.80, plastic bottle 0.78, can & metal 0.77, plastic bag & film 0.72.
+- Weakest: paper & cardboard 0.53, other 0.52, glass 0.45.
+
+The confusion matrix shows the main errors:
+- **Glass** is often predicted as "other" (22%) or cigarette butt (16%). Many glass pieces are small, broken fragments.
+- **Plastic bag & film** is predicted as paper & cardboard in 19% of cases. Both are flat, crumpled materials.
+- **"Other"** is a mixed class by design (TACO's "unlabeled litter" is mapped to it), so it has no single typical appearance.
+
+![EfficientNet-B0 (C3) confusion matrix on the test crops](figures/fig_c3_confusion.png)
+
+**Overfitting.** The MobileNetV2 curves show clear overfitting during fine-tuning: training accuracy rises to 0.92 while validation accuracy stays around 0.65, and validation loss starts rising after about epoch 8. Early stopping on validation macro-F1 kept the epoch-17 checkpoint, so the reported test score is not taken from the most overfitted model. More data or stronger augmentation would be the usual remedies.
+
+![MobileNetV2 (C2) training curves; the dashed line marks the switch from head training to fine-tuning](figures/fig_c2_curves.png)
+
+The paired bootstrap confidence interval and McNemar test need the per-crop prediction files (`test_predictions.csv` on Google Drive). [[PENDING: copy them and run `python scripts/final_analysis.py --predictions <folder>`.]]
 
 ## 6.3 Detection Results (RQ2)
 
@@ -505,11 +537,39 @@ Table: Level 2 test results (TACO test split, 150 images)
 
 | Run | Model | Size | mAP50 | mAP50-95 | AP small | GPU ms | CPU ms | Params (M) |
 |---|---|---|---|---|---|---|---|---|
-| D1 | YOLOv8n | 640 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
-| D2 | YOLOv8s | 640 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
-| D4 | YOLOv8n | 1,024 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
+| D1 | YOLOv8n | 640 | 0.181 | 0.122 | 0.094 | 12.3 | 95.4 | 3.14 |
+| D2 | YOLOv8s | 640 | 0.190 | 0.130 | 0.077 | 14.4 | 226.6 | 11.14 |
+| D4 | YOLOv8n | 1,024 | 0.222 | 0.159 | 0.109 | 16.7 | 210.8 | 3.14 |
 
-[[PENDING: accuracy-versus-latency figure (report/figures/fig_rq2_accuracy_vs_latency.png), per-class AP, and discussion of whether the larger model or the larger input is worth its cost on CPU.]]
+Latency is batch 1, measured on the Colab T4 GPU and on the Colab CPU. Training:
+- D1 ran 93 epochs (best 65) in 50 min.
+- D2 stopped early after 46 epochs (best 26) in 26 min.
+- D4 ran 93 epochs (best 54) in 83 min.
+
+The absolute scores are low. TACO is a difficult dataset: cluttered natural scenes, many tiny objects, only 1,050 training images, and eight merged classes with some label noise. The comparisons between runs are still meaningful, because all runs share the same data, splits and settings.
+
+![Accuracy versus CPU latency of the detection runs](figures/fig_rq2_accuracy_vs_latency.png)
+
+**Larger model (D2 vs D1).** YOLOv8s has 3.5 times the parameters and is 2.4 times slower on CPU, but gained only 0.009 mAP50 and 0.008 mAP50-95. It also stopped improving earlier (best epoch 26), which suggests the bigger model overfits the small training set sooner. A difference this small is likely within the run-to-run variation of a single training run.
+
+**Larger input (D4 vs D1).** Training and testing at 1,024 px raised mAP50 by 0.041 (+22%), mAP50-95 by 0.037 (+30%) and COCO AP for small objects by 15%, at 2.2 times the CPU latency. The gain is concentrated on small-object classes: cigarette butt AP50 rose from 0.025 to 0.069 and glass from 0.013 to 0.070. Resolution helps more than model size because many litter items are tiny.
+
+Table: Per-class test AP50 of the detection runs
+
+| Class | D1 (n, 640) | D2 (s, 640) | D4 (n, 1,024) |
+|---|---|---|---|
+| Plastic bottle | 0.385 | 0.336 | 0.453 |
+| Plastic bag & film | 0.195 | 0.282 | 0.268 |
+| Other plastic | 0.312 | 0.295 | 0.347 |
+| Can & metal | 0.320 | 0.351 | 0.339 |
+| Paper & cardboard | 0.127 | 0.125 | 0.154 |
+| Glass | 0.013 | 0.027 | 0.070 |
+| Cigarette butt | 0.025 | 0.030 | 0.069 |
+| Other | 0.073 | 0.074 | 0.077 |
+
+![D1 training curves](figures/fig_d1_training.png)
+
+The D1 training losses fall steadily. Validation mAP levels off around epoch 60–70, and the validation classification loss rises slightly after about epoch 45 (mild overfitting). The best checkpoint (epoch 65) was kept.
 
 ## 6.4 Segmentation Results and Coverage (RQ4)
 
@@ -545,21 +605,60 @@ Table: Effect of adding Cambodian training data
 
 ## 6.7 Error Analysis
 
-[[PENDING: from final_results.json → failure_analysis and the detection_errors table: the most common false-positive type, recall by object size (tiny / small / medium / large), the classes with the lowest recall, and the correlation between training instances and per-class AP (fig_class_imbalance_vs_ap.png). Show 3–4 failure examples from experiments/plots/detection_examples.]]
+Error analysis of D1 on the test set (confidence ≥ 0.25, IoU ≥ 0.5):
+
+Table: Types of false positives (D1, test set)
+
+| False-positive type | Count | Share |
+|---|---|---|
+| Right place, wrong class | 127 | 48% |
+| Background (no litter there) | 107 | 41% |
+| Poor localisation (0.1 ≤ IoU < 0.5) | 19 | 7% |
+| Duplicate box | 9 | 3% |
+
+Table: Recall by object size (D1, test set)
+
+| Object size (share of image area) | Recall |
+|---|---|
+| Tiny (< 0.1%) | 4.1% |
+| Small (0.1–1%) | 22.0% |
+| Medium (1–10%) | 42.7% |
+| Large (≥ 10%) | 42.9% |
+
+- **Wrong class is the largest error.** The model often finds the object but confuses similar materials (bag vs paper, the mixed "other" class).
+- **Size matters most.** Almost no tiny object is found.
+- **Lowest recall:** cigarette butt (1.9% of 53), glass (3.1% of 32) and "other" (7.3% of 55). These are exactly the classes with the most tiny objects.
+
+![Typical and hardest D1 test images (white = ground truth, coloured = prediction)](figures/fig_d1_examples.png)
+
+The hardest test images are close-ups of ground covered with many small items: 38 annotated objects in one photo, of which D1 found none at confidence 0.25.
+
+![Per-class AP versus number of training objects, coloured by the share of tiny objects](figures/fig_class_imbalance_vs_ap.png)
+
+Per-class AP50 is almost unrelated to how many training objects a class has (Spearman ρ = 0.12, p = 0.78). It is more strongly, negatively related to the share of tiny objects (ρ = −0.62, p = 0.10). With only eight classes this is indicative, not conclusive, but it agrees with the size analysis: for this dataset, object size limits detection more than class imbalance does. Plastic bottle has the second-fewest training objects but the highest AP, because bottles are usually large and distinctive.
 
 ## 6.8 Research Question Findings
 
-- **RQ1:** [[PENDING]]
-- **RQ2:** [[PENDING]]
+- **RQ1 (partly answered):** On TrashNet, transfer learning clearly beat the CNN trained from scratch: +0.19 macro-F1 (0.832 vs 0.642), with half the epochs and less than half the training time. On the harder TACO crops, EfficientNet-B0 reached 0.674 and MobileNetV2 0.587. [[PENDING: the custom CNN on TACO crops (C1) and confidence intervals from the prediction files.]]
+- **RQ2:** For this dataset, input resolution is a better use of extra computation than model size. YOLOv8n at 1,024 px gained +0.041 mAP50 (+22%) for 2.2 times the CPU latency. YOLOv8s at 640 px gained only +0.009 for 2.4 times the latency. On a CPU, YOLOv8n at 640 px (about 10 images per second) is the practical choice for the application. The 1,024 px model is better for offline analysis or with a GPU. These are single runs without confidence intervals, so the D2 difference in particular may be noise.
 - **RQ3:** [[PENDING]]
 - **RQ4:** [[PENDING]]
 - **RQ5:** [[PENDING]]
 
-Answer each question in two to four sentences that state the measured difference, its uncertainty and what it means in practice.
 
 ## 6.9 Computational Performance
 
-[[PENDING: table of batch-1 latency on the T4 GPU and on CPU for D1, D2, D4 and S1, and video processing FPS for T1 (CPU vs GPU). Comment on whether the application is usable without a GPU.]]
+Table: Inference speed, batch 1 (Colab T4 GPU vs Colab CPU)
+
+| Model | GPU ms (FPS) | CPU ms (FPS) | GPU speed-up |
+|---|---|---|---|
+| D1 YOLOv8n, 640 | 12.3 (81.6) | 95.4 (10.5) | 7.8× |
+| D2 YOLOv8s, 640 | 14.4 (69.3) | 226.6 (4.4) | 15.7× |
+| D4 YOLOv8n, 1,024 | 16.7 (60.1) | 210.8 (4.7) | 12.7× |
+| C2 MobileNetV2 classifier | 8.1 | 32.2 | 4.0× |
+| C3 EfficientNet-B0 classifier | 9.0 | 34.4 | 3.8× |
+
+The application is usable without a GPU for photos: D1 needs about 0.1 s per image on CPU. For video, about 10 frames per second on CPU is slower than a 30 fps recording, so a 20 s clip takes about a minute; this is why video is processed as a background job. On a GPU, all detectors run faster than real time. [[PENDING: segmentation (S1) latency and tracking FPS (T1).]]
 
 Software testing results are summarised in Appendix C. All 122 automated tests pass, and the end-to-end check against a running server passed 30 of 30 checks with development models.
 
@@ -589,7 +688,7 @@ The project delivered:
 
 ## 7.2 Main Findings
 
-[[PENDING: summarise the answers to RQ1–RQ5 in one paragraph.]]
+Transfer learning clearly outperformed training from scratch on TrashNet (+0.19 macro-F1). EfficientNet-B0 was the best classifier on TACO litter crops (macro-F1 0.674). For detection, a larger input image helped much more than a larger model (+22% mAP50 for YOLOv8n at 1,024 px vs +5% for YOLOv8s). The dominant failure is tiny objects: only 4% of objects under 0.1% of the image area were found. [[PENDING: the findings for RQ3, RQ4 and RQ5.]]
 
 ## 7.3 Environmental Relevance
 
@@ -673,7 +772,7 @@ The complete settings are in the repository:
 
 # Appendix B — Additional Experiment Results {front}
 
-[[PENDING: insert report/results/results_tables.md after running scripts/final_analysis.py with the final results, plus per-class tables and extra figures.]]
+The complete generated comparison tables are in `report/results/results_tables.md`, written by `scripts/final_analysis.py` from `experiments/metrics/`. Per-class precision, recall and F1 of every classification run are in `experiments/metrics/classification_per_class.csv`. Per-class AP and the error breakdown of every detection run are in `detection_per_class.csv` and `detection_errors.csv`. All training curves, confusion matrices and example predictions are in `experiments/plots/`, and are also shown on the application's Model performance page.
 
 # Appendix C — Software Testing {front}
 
