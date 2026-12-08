@@ -27,3 +27,11 @@ C2-TN_mobilenet_v2_trashnet6_224_20261129,metal,0.78,0.9512,0.8571,41
 C2-TN_mobilenet_v2_trashnet6_224_20261129,paper,0.8947,0.8644,0.8793,59
 C2-TN_mobilenet_v2_trashnet6_224_20261129,plastic,0.8723,0.8367,0.8542,49
 C2-TN_mobilenet_v2_trashnet6_224_20261129,trash,0.6667,0.7143,0.6897,14
+C1_custom_cnn_taco8_224_20261128,plastic_bottle,0.1868,0.4722,0.2677,36
+C1_custom_cnn_taco8_224_20261128,plastic_bag_film,0.46,0.3566,0.4017,129
+C1_custom_cnn_taco8_224_20261128,other_plastic,0.34,0.1589,0.2166,107
+C1_custom_cnn_taco8_224_20261128,can_metal,0.1333,0.0333,0.0533,60
+C1_custom_cnn_taco8_224_20261128,paper_cardboard,0.141,0.2245,0.1732,49
+C1_custom_cnn_taco8_224_20261128,glass,0.0,0.0,0.0,32
+C1_custom_cnn_taco8_224_20261128,cigarette_butt,0.4038,0.8077,0.5385,52
+C1_custom_cnn_taco8_224_20261128,other,0.24,0.3462,0.2835,52

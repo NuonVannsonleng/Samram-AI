@@ -17,7 +17,7 @@ We acknowledge the creators of the open datasets used in this work: the TACO dat
 
 # Abstract {front}
 
-Visible litter on streets, markets and riverbanks is a daily environmental problem in Phnom Penh, but there is little data on where it accumulates and what it consists of. This project, Samram AI, builds and evaluates a computer vision system that analyses photos and short videos of litter. The work is organised as four progressive AI levels, each answering a harder question: image classification of single litter objects (a custom convolutional neural network trained from scratch compared with transfer learning from MobileNetV2 and EfficientNet-B0), object detection with YOLOv8, instance segmentation with YOLOv8-seg to measure the share of the image covered by litter and derive a severity level, and multi-object tracking with ByteTrack to count each litter item in a video only once. Models are trained on the public TACO dataset, mapped from 60 to 8 waste classes, and complemented by a locally collected Cambodian dataset that is used to test whether local data improves performance in Cambodian scenes. All data splits are group-aware to prevent leakage, and every experiment is logged with a fixed seed and configuration. The trained models are deployed in a full-stack web application (FastAPI and React) with image and video analysis, a map of user-confirmed report locations, an analytics dashboard and a page that displays the measured experiment results. On TrashNet, transfer learning raised the test macro-F1 from 0.642 (CNN trained from scratch) to 0.832, and on TACO litter crops EfficientNet-B0 reached 0.674 against 0.587 for MobileNetV2. The YOLOv8n detector reached a test mAP50 of 0.181; a larger input (1,024 px) raised it to 0.222 at 2.2 times the CPU latency, while the larger YOLOv8s model gained less than 0.01. Tiny objects such as cigarette butts and glass fragments were almost never detected. [[PENDING: coverage (RQ4) and counting (RQ5) results, and the custom CNN on TACO crops.]] The report discusses the limitations of the data, the metrics and the severity heuristic, and outlines how the system could support community clean-up efforts in Cambodia.
+Visible litter on streets, markets and riverbanks is a daily environmental problem in Phnom Penh, but there is little data on where it accumulates and what it consists of. This project, Samram AI, builds and evaluates a computer vision system that analyses photos and short videos of litter. The work is organised as four progressive AI levels, each answering a harder question: image classification of single litter objects (a custom convolutional neural network trained from scratch compared with transfer learning from MobileNetV2 and EfficientNet-B0), object detection with YOLOv8, instance segmentation with YOLOv8-seg to measure the share of the image covered by litter and derive a severity level, and multi-object tracking with ByteTrack to count each litter item in a video only once. Models are trained on the public TACO dataset, mapped from 60 to 8 waste classes, and complemented by a locally collected Cambodian dataset that is used to test whether local data improves performance in Cambodian scenes. All data splits are group-aware to prevent leakage, and every experiment is logged with a fixed seed and configuration. The trained models are deployed in a full-stack web application (FastAPI and React) with image and video analysis, a map of user-confirmed report locations, an analytics dashboard and a page that displays the measured experiment results. On TACO litter crops, transfer learning raised the test macro-F1 from 0.242 (CNN trained from scratch) to 0.587 (MobileNetV2) and 0.674 (EfficientNet-B0); on the cleaner TrashNet photos the gain was smaller (0.642 to 0.832). The YOLOv8n detector reached a test mAP50 of 0.181; a larger input (1,024 px) raised it to 0.222 at 2.2 times the CPU latency, while the larger YOLOv8s model gained less than 0.01. Tiny objects such as cigarette butts and glass fragments were almost never detected. [[PENDING: coverage (RQ4) and counting (RQ5) results.]] The report discusses the limitations of the data, the metrics and the severity heuristic, and outlines how the system could support community clean-up efforts in Cambodia.
 
 **Keywords:** computer vision, deep learning, litter detection, YOLOv8, instance segmentation, ByteTrack, transfer learning, Cambodia
 
@@ -497,11 +497,11 @@ Table: Level 1 test results (TACO crops, 8 classes, 517 test crops; trained on a
 
 | Run | Model | Params (M) | Epochs (best) | Val macro-F1 | Test accuracy | Test macro-F1 | CPU ms / image |
 |---|---|---|---|---|---|---|---|
-| C1 | Custom CNN (scratch) | 1.21 | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] | [[PENDING]] |
+| C1 | Custom CNN (scratch) | 1.21 | 22 (15) | 0.277 | 0.296 | 0.242 | 148.6\* |
 | C2 | MobileNetV2 (ImageNet) | 2.23 | 20 (17) | 0.623 | 0.607 | 0.587 | 32.2 |
-| C3 | EfficientNet-B0 (ImageNet) | 4.02 | 20 (12) | 0.688 | 0.698 | 0.674 | 34.4 |
+| C3 | EfficientNet-B0 (ImageNet) | 4.02 | 19 (12) | 0.688 | 0.698 | 0.674 | 34.4 |
 
-[[PENDING: the C1 row. Its result was not in the exported files after a Colab restart; re-running notebook 01 restores it from Google Drive.]]
+\*C1 was trained on a Colab CPU runtime, because no GPU was available in that session: 22 epochs in 11.4 hours, without mixed precision. The training procedure and settings are otherwise identical, so its accuracy is comparable. Its CPU latency was measured on that different machine, though; the same architecture measured 80.7 ms in the TrashNet run (C1-TN). The C1 result was read from its saved `result.json` on Google Drive, because a Colab restart had dropped it from the exported table. The notebook code was fixed so finished runs are always re-exported. Epoch counts are the epochs actually trained: early stopping ended C1 after epoch 22 and C3 after epoch 19.
 
 Table: External benchmark: TrashNet (6 classes, 253 test images)
 
@@ -510,7 +510,7 @@ Table: External benchmark: TrashNet (6 classes, 253 test images)
 | C1-TN | Custom CNN (scratch) | 40 (36) | 10.3 min | 0.668 | 0.642 | 80.7 |
 | C2-TN | MobileNetV2 (ImageNet) | 20 (17) | 4.8 min | 0.850 | 0.832 | 24.1 |
 
-On TrashNet, transfer learning raised the test macro-F1 by 0.190 (from 0.642 to 0.832, +29.5%). It also used half the epochs and less than half the training time, and was faster on CPU: MobileNetV2's depthwise separable convolutions need fewer operations than our plain 3 × 3 convolutions. On the harder TACO crops, EfficientNet-B0 beat MobileNetV2 by 0.087 macro-F1 (0.674 vs 0.587). It has 80% more parameters but was only 7% slower on CPU.
+**Transfer learning vs training from scratch (RQ1).** On the TACO litter crops, the CNN trained from scratch reached a macro-F1 of only 0.242, close to guessing among eight classes for several of them: glass F1 0.00, can & metal 0.05. Starting from ImageNet weights raised this to 0.587 with MobileNetV2 (+0.345) and 0.674 with EfficientNet-B0 (+0.432). The scratch model also over-predicted "plastic bottle": 91 of 517 crops, against 36 true bottles. This is a side effect of the class-weighted loss, because bottle is the second-rarest class. On TrashNet, transfer learning raised the test macro-F1 by 0.190 (from 0.642 to 0.832, +29.5%). It also used half the epochs and less than half the training time, and was faster on CPU: MobileNetV2's depthwise separable convolutions need fewer operations than our plain 3 × 3 convolutions. The gain from pretraining is much larger on TACO than on TrashNet. TACO crops are small, cluttered and varied, and 3,251 training crops are too few to learn good visual features from zero. TrashNet shows one centred object on a plain background, which a small network can learn from scratch. On the harder TACO crops, EfficientNet-B0 beat MobileNetV2 by 0.087 macro-F1 (0.674 vs 0.587). It has 80% more parameters but was only 7% slower on CPU.
 
 ![Test macro-F1 and accuracy of the classification runs](figures/fig_rq1_classification.png)
 
@@ -639,7 +639,7 @@ Per-class AP50 is almost unrelated to how many training objects a class has (Spe
 
 ## 6.8 Research Question Findings
 
-- **RQ1 (partly answered):** On TrashNet, transfer learning clearly beat the CNN trained from scratch: +0.19 macro-F1 (0.832 vs 0.642), with half the epochs and less than half the training time. On the harder TACO crops, EfficientNet-B0 reached 0.674 and MobileNetV2 0.587. [[PENDING: the custom CNN on TACO crops (C1) and confidence intervals from the prediction files.]]
+- **RQ1:** Transfer learning improved litter classification substantially. On TACO crops, macro-F1 rose from 0.242 (from scratch) to 0.587 (MobileNetV2) and 0.674 (EfficientNet-B0). On TrashNet it rose from 0.642 to 0.832, with half the training epochs. The benefit is largest exactly where data is scarce and images are hard, which is the situation of a student project with local data. [[PENDING: bootstrap confidence intervals and McNemar test, which need the per-crop prediction files from a re-export of notebook 01.]]
 - **RQ2:** For this dataset, input resolution is a better use of extra computation than model size. YOLOv8n at 1,024 px gained +0.041 mAP50 (+22%) for 2.2 times the CPU latency. YOLOv8s at 640 px gained only +0.009 for 2.4 times the latency. On a CPU, YOLOv8n at 640 px (about 10 images per second) is the practical choice for the application. The 1,024 px model is better for offline analysis or with a GPU. These are single runs without confidence intervals, so the D2 difference in particular may be noise.
 - **RQ3:** [[PENDING]]
 - **RQ4:** [[PENDING]]
@@ -660,7 +660,7 @@ Table: Inference speed, batch 1 (Colab T4 GPU vs Colab CPU)
 
 The application is usable without a GPU for photos: D1 needs about 0.1 s per image on CPU. For video, about 10 frames per second on CPU is slower than a 30 fps recording, so a 20 s clip takes about a minute; this is why video is processed as a background job. On a GPU, all detectors run faster than real time. [[PENDING: segmentation (S1) latency and tracking FPS (T1).]]
 
-Software testing results are summarised in Appendix C. All 122 automated tests pass, and the end-to-end check against a running server passed 30 of 30 checks with development models.
+Software testing results are summarised in Appendix C. All 124 automated tests pass, and the end-to-end check against a running server passed 30 of 30 checks with development models.
 
 ## 6.10 Limitations
 
@@ -688,7 +688,7 @@ The project delivered:
 
 ## 7.2 Main Findings
 
-Transfer learning clearly outperformed training from scratch on TrashNet (+0.19 macro-F1). EfficientNet-B0 was the best classifier on TACO litter crops (macro-F1 0.674). For detection, a larger input image helped much more than a larger model (+22% mAP50 for YOLOv8n at 1,024 px vs +5% for YOLOv8s). The dominant failure is tiny objects: only 4% of objects under 0.1% of the image area were found. [[PENDING: the findings for RQ3, RQ4 and RQ5.]]
+Transfer learning clearly outperformed training from scratch: on TACO litter crops macro-F1 rose from 0.242 to 0.674 (EfficientNet-B0), and on TrashNet from 0.642 to 0.832. For detection, a larger input image helped much more than a larger model (+22% mAP50 for YOLOv8n at 1,024 px vs +5% for YOLOv8s). The dominant failure is tiny objects: only 4% of objects under 0.1% of the image area were found. [[PENDING: the findings for RQ3, RQ4 and RQ5.]]
 
 ## 7.3 Environmental Relevance
 
@@ -783,9 +783,10 @@ Table: Automated test suites (all passing on 2026-11-27)
 | Scoring: coverage, severity, rasterisation | 48 |
 | Tracking and counting logic | 28 |
 | Live detection helpers | 6 |
+| Classification result re-export | 2 |
 | Backend API with a fake model | 34 |
 | Frontend utilities | 6 |
-| **Total** | **122** |
+| **Total** | **124** |
 
 The end-to-end check (`scripts/e2e_check.py`) sends real HTTP requests to a running server. It passed 30 of 30 checks with development models. Training checkpoint recovery was tested by stopping runs and resuming them: YOLO continued from epoch 9 to 12, and classification continued from its saved checkpoint. Details are in `report/test_results.md`.
 

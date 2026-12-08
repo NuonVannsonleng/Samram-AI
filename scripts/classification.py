@@ -334,9 +334,8 @@ def run_experiment(exp_id: str, data_root: str | Path, out: str | Path, smoke: b
         run_dir = find_run_dir(out, exp_id, arch, data_name, img_size)
         if (run_dir / "result.json").exists():
             if resume:
-                print(f"{run_dir.name} already finished; returning its saved result (use resume=False to retrain)")
-                saved = json.loads((run_dir / "result.json").read_text(encoding="utf-8"))
-                return {k: v for k, v in saved.items() if k not in ("test", "val")}
+                print(f"{run_dir.name} already finished; re-exporting its saved result (use resume=False to retrain)")
+                return export_finished_run(run_dir, metrics_dir, plots_dir)
             shutil.rmtree(run_dir)
     run_name = run_dir.name
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -419,7 +418,7 @@ def run_experiment(exp_id: str, data_root: str | Path, out: str | Path, smoke: b
         "run": run_name, "exp_id": exp_id, "arch": arch, "data": data_name,
         "pretrained": acfg.get("pretrained") or "none", "num_classes": len(classes), "smoke": smoke,
         "train_images": len(train_ds), "val_images": len(val_ds), "test_images": len(test_ds),
-        "epochs_run": state["epoch"], "best_epoch": state["best_epoch"],
+        "epochs_run": len(state["history"]), "best_epoch": state["best_epoch"],
         "train_minutes": round(state["train_seconds"] / 60, 2), "device": str(device),
         "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else "",
         "params_millions": round(total_params / 1e6, 3),
@@ -444,11 +443,42 @@ def run_experiment(exp_id: str, data_root: str | Path, out: str | Path, smoke: b
     for p in (curves, cm_png, examples):
         copy_file(p, run_dir / p.name.replace(".png", f"_{p.parent.name}.png"))
     if not smoke:
+        copy_file(run_dir / "test_predictions.csv", metrics_dir / "classification_predictions" / f"{run_name}.csv")
         upsert_csv(metrics_dir / "classification_results.csv", result, key="run")
         for row in test_m["per_class"]:
             upsert_csv(metrics_dir / "classification_per_class.csv",
                        {"run": run_name, **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}},
                        key=("run", "class"))
+    print(json.dumps(result, indent=2))
+    return result
+
+
+PLOT_GROUPS = ("classification_curves", "confusion_matrices", "classification_examples")
+
+
+def export_finished_run(run_dir: Path, metrics_dir: Path, plots_dir: Path) -> dict:
+    """Write a finished run's saved result back into experiments/ (tables, plots, predictions).
+
+    Colab resets the repository folder on every restart, so without this a run finished in an earlier
+    session would be missing from the exported results.
+    """
+    saved = json.loads((run_dir / "result.json").read_text(encoding="utf-8"))
+    result = {k: v for k, v in saved.items() if k not in ("test", "val")}
+    hist = run_dir / "history.csv"
+    if hist.exists():  # true epoch count (older runs logged the planned count after early stopping)
+        with open(hist, encoding="utf-8") as f:
+            result["epochs_run"] = sum(1 for _ in csv.DictReader(f))
+    upsert_csv(metrics_dir / "classification_results.csv", result, key="run")
+    for row in saved.get("test", {}).get("per_class", []):
+        upsert_csv(metrics_dir / "classification_per_class.csv",
+                   {"run": result["run"], **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()}},
+                   key=("run", "class"))
+    for group in PLOT_GROUPS:
+        src = run_dir / f"{result['run']}_{group}.png"
+        if src.exists():
+            copy_file(src, plots_dir / group / f"{result['run']}.png")
+    if (run_dir / "test_predictions.csv").exists():
+        copy_file(run_dir / "test_predictions.csv", metrics_dir / "classification_predictions" / f"{result['run']}.csv")
     print(json.dumps(result, indent=2))
     return result
 
@@ -491,6 +521,7 @@ def upsert_csv(path: Path, row: dict, key) -> None:
 
 def copy_file(src: Path, dst: Path) -> None:
     if src.exists() and src.resolve() != dst.resolve():
+        dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
 
 

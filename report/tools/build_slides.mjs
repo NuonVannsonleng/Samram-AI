@@ -238,9 +238,9 @@ add("Models", "Level 1: classification", (s) => {
     ["C3 EfficientNet-B0", "ImageNet", "4.02 M", "same two-stage schedule, last 3 blocks"],
   ], { x: 0.6, y: 1.5, w: 12.1, colW: [3, 1.8, 1.6, 5.7], fontSize: 15, color: HEX.dk1, border: { type: "solid", pt: 0.75, color: "CBD5E1" }, rowH: 0.55, objectName: "l1_table" });
   bullets(s, ["Class-weighted cross-entropy (rare classes count more)", "Model chosen by validation macro-F1, not accuracy", "Augmentation on training crops only"], 0.6, 4.0, 6.5, 1.8, 16);
-  card(s, 7.4, 3.95, 5.3, 2.4, "Measured (test macro-F1)", ["TrashNet: scratch 0.642 → MobileNetV2 0.832", "TACO crops: MobileNetV2 0.587, EfficientNet-B0 0.674", "Custom CNN on TACO: pending"], { size: 15, fill: "FFF7ED" });
+  card(s, 7.4, 3.95, 5.3, 2.4, "Measured (test macro-F1)", ["TACO crops: scratch 0.242 → MobileNetV2 0.587 → EfficientNet-B0 0.674", "TrashNet: scratch 0.642 → MobileNetV2 0.832", "Pretraining helps most where data is scarce"], { size: 15, fill: "FFF7ED" });
 }, "For Level 1 we compare a small CNN we designed and trained from zero with networks pretrained on ImageNet. The custom CNN has four blocks of two convolutions each, about 1.2 million parameters. For transfer learning we first train only the new final layer, then unfreeze the last blocks with a ten times smaller learning rate. Because classes are imbalanced, we weight the loss and select models by macro-F1.",
-"TrashNet: C1-TN 0.642 vs C2-TN 0.832 macro-F1 (+0.19, half the training time). TACO crops: C2 0.587, C3 0.674. [PENDING] C1 on TACO and confidence intervals.");
+"TACO crops: C1 0.242, C2 0.587, C3 0.674 macro-F1. TrashNet: C1-TN 0.642 vs C2-TN 0.832. [PENDING] confidence intervals.");
 
 add("Models", "Level 2: object detection", (s) => {
   s.addText("Level 2: object detection with YOLOv8", { placeholder: "title" });
@@ -297,11 +297,11 @@ add("System", "Web application demonstration", (s) => {
   s.addText("Web application", { placeholder: "title" });
   const pages = [["Image analysis", "Upload, masks and boxes, coverage, severity, recycling advice"], ["Video analysis", "Background job, tracked video, unique counts per class"],
     ["Litter map", "Only user-confirmed locations; colour by severity; filters"], ["Analytics", "Categories, severity, reports over time, hotspots"],
-    ["Model performance", "Measured results from the experiment files"], ["Reliability", "122 automated tests; 30/30 end-to-end checks"]];
+    ["Model performance", "Measured results from the experiment files"], ["Reliability", "124 automated tests; 30/30 end-to-end checks"]];
   pages.forEach(([t, b], i) => card(s, 0.6 + (i % 3) * 4.12, 1.5 + Math.floor(i / 3) * 2.2, 3.88, 1.9, t, b, { size: 16 }));
   s.addText("Live demo →", { x: 0.6, y: 6.0, w: 12.1, h: 0.5, fontSize: 18, bold: true, color: C.accent2, isTextBox: true, margin: 0 });
 }, "Now a short live demo. [Switch to the browser.] I upload a photo, the app shows masks, the coverage and the severity, and recycling advice for each item. The photo has GPS, but the app only suggests it — I confirm, and it appears on the map. Then the video page with track IDs. If the demo fails, we have the recorded video as backup.",
-"Software: 122 automated tests pass; 30/30 end-to-end checks against the running server (development models).");
+"Software: 124 automated tests pass; 30/30 end-to-end checks against the running server (development models).");
 
 add("Results", "Experimental results", (s) => {
   s.addText("Experimental results", { placeholder: "title" });
@@ -320,7 +320,7 @@ add("Results", "Model comparison", (s) => {
   s.addText("Model comparison (RQ1, RQ2, RQ4, RQ5)", { placeholder: "title" });
   if (fs.existsSync(FIG("fig_rq2_accuracy_vs_latency.png"))) image(s, "fig_rq2_accuracy_vs_latency.png", 0.6, 1.4, 7, 5);
   else pending(s, 0.6, 1.5, 7, 4.8, "insert report/figures/fig_rq2_accuracy_vs_latency.png and fig_rq1_classification.png after running scripts/final_analysis.py.");
-  bullets(s, ["RQ1: transfer learning +0.19 macro-F1 on TrashNet (0.642 → 0.832)", "RQ2: 1,024 px input: +22% mAP50 for 2.2× CPU time; YOLOv8s: +5% for 2.4×", "Tiny objects: only 4% found", "RQ4, RQ5: pending (segmentation, tracking)"], 8, 1.5, 4.7, 4.5, 16);
+  bullets(s, ["RQ1: transfer learning +0.43 macro-F1 on litter crops (0.242 → 0.674)", "RQ2: 1,024 px input: +22% mAP50 for 2.2× CPU time; YOLOv8s: +5% for 2.4×", "Tiny objects: only 4% found", "RQ4, RQ5: pending (segmentation, tracking)"], 8, 1.5, 4.7, 4.5, 16);
 }, "This chart is the accuracy-speed trade-off. Moving right costs CPU time, moving up gains accuracy. A larger image (D4) bought much more accuracy than a larger model (D2) for about the same cost. That makes sense, because many litter items are tiny. For the app on a laptop CPU we use YOLOv8n at 640 px, about 10 images per second.",
 "D1 0.122 / D2 0.130 / D4 0.159 mAP50-95 at 95 / 227 / 211 ms CPU latency.");
 

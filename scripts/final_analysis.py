@@ -301,7 +301,7 @@ def speed_comparison(metrics: Path) -> list[dict]:
 
 def _pred_file(folder: Path, run: str) -> Path | None:
     """<folder>/<run>_test_predictions.csv, or <folder>/<run>/test_predictions.csv (the Drive run folder)."""
-    for p in (folder / f"{run}_test_predictions.csv", folder / run / "test_predictions.csv"):
+    for p in (folder / f"{run}.csv", folder / f"{run}_test_predictions.csv", folder / run / "test_predictions.csv"):
         if p.exists():
             return p
     return None
@@ -657,7 +657,8 @@ def main() -> int:
     p.add_argument("--results", default=str(REPO_ROOT / "report" / "results"))
     p.add_argument("--predictions", help="folder with <run>_test_predictions.csv (classification) for paired tests")
     a = p.parse_args()
-    r = run(Path(a.metrics), Path(a.figures), Path(a.results), Path(a.predictions) if a.predictions else None)
+    pred = Path(a.predictions) if a.predictions else Path(a.metrics) / "classification_predictions"
+    r = run(Path(a.metrics), Path(a.figures), Path(a.results), pred if pred.exists() else None)
     measured = sum(c["status"] == "measured" for c in r["comparisons"])
     print(f"{measured}/{len(r['comparisons'])} comparison rows measured; figures: {', '.join(r['figures']) or 'none'}")
     for rq, v in r["research_questions"].items():

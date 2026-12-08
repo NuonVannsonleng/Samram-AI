@@ -60,7 +60,7 @@ All runs on Google Colab (Tesla T4 GPU), seed 42, settings from `configs/trainin
 - Observation: clear overfitting in fine-tuning (train acc 0.92 vs val 0.65; val loss rising after epoch ~8).
 
 ### C3_efficientnet_b0_taco8_224_20261129
-- EfficientNet-B0, ImageNet; 20 epochs (best 12); 6.8 min; 4.02 M params.
+- EfficientNet-B0, ImageNet; 19 epochs (best 12, early stop in fine-tuning); 6.8 min; 4.02 M params.
 - Val macro-F1 0.688 · test accuracy 0.698 · **test macro-F1 0.674** · CPU 34.4 ms/crop.
 - Weakest classes: glass F1 0.45 (confused with other / cigarette butt), other 0.52, paper & cardboard 0.53.
 
@@ -72,9 +72,16 @@ All runs on Google Colab (Tesla T4 GPU), seed 42, settings from `configs/trainin
 - MobileNetV2, ImageNet, on TrashNet; 20 epochs (best 17); 4.8 min.
 - Test accuracy 0.850 · **test macro-F1 0.832** · CPU 24.1 ms/image.
 
-### C1 (custom CNN on TACO crops)
-- **Missing from the exported results** (lost from the notebook's local CSV after a Colab restart).
-  Re-run notebook 01: a finished run reloads from Drive.
+### C1_custom_cnn_taco8_224_20261128
+- Custom CNN from scratch; **trained on a Colab CPU runtime** (no GPU available; no AMP); 22 epochs (best 15,
+  early stop) in 684 min.
+- Val macro-F1 0.277 · test accuracy 0.296 · **test macro-F1 0.242** · CPU 148.6 ms/crop (CPU-only machine).
+- Per class F1: cigarette butt 0.54, bag & film 0.40, other 0.28, bottle 0.27, other plastic 0.22, paper 0.17,
+  can & metal 0.05, glass 0.00. Over-predicts plastic bottle (91 predictions, 36 true).
+- Source: `result.json` in its Drive run folder, read on 2026-12-08: the row had been dropped from the exported
+  table by a Colab restart, because finished runs were not re-exported. Fixed in `scripts/classification.py`.
+- Logged `epochs_run` was 40 (the planned count, a logging bug, now fixed); the true count of 22 follows from
+  early stopping (patience 7 after best epoch 15). C3's logged 20 is likewise 19.
 
 ### D1_yolov8n_taco_640_20261201
 - YOLOv8n (COCO), 640 px, batch 16; 93 epochs (best 65, early stop); 50 min; 3.14 M params.
@@ -92,4 +99,5 @@ All runs on Google Colab (Tesla T4 GPU), seed 42, settings from `configs/trainin
 - Largest gains on tiny-object classes (cigarette butt AP50 0.025 → 0.069, glass 0.013 → 0.070).
 
 ### Pending
-D3 (needs Cambodian data), S1–S3 (notebook 03), T1/T2 (notebook 04 + clips), C1 (re-export).
+D3 (needs Cambodian data), S1–S3 (notebook 03), T1/T2 (notebook 04 + clips). Optional: re-run notebook 01
+(CPU runtime is enough) to export the per-crop predictions for the RQ1 confidence intervals.

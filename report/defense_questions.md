@@ -127,4 +127,4 @@ More Cambodian data from more places, annotated by two people with their agreeme
 - TACO: 1,500 images, 4,784 objects; 60 categories mapped to 8 classes; split 1,050 / 300 / 150 images.
 - Imbalance 4.2 : 1 (other plastic 1,063 vs glass 254); 91.5% of cigarette butts and 44.5% of glass objects are tiny (< 0.1% of the image).
 - Seed 42; classification at 224 px, YOLO at 640 px (D4 at 1,024 px); confidence threshold 0.25.
-- Tests: 122 automated tests, plus 30/30 end-to-end checks.
+- Tests: 124 automated tests, plus 30/30 end-to-end checks.

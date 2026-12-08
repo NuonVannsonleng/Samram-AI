@@ -13,9 +13,10 @@ Ultralytics 8.4.219, FastAPI 0.165, SQLAlchemy 2.1, Node.js 24, React 18.3, Vite
 | Scoring (coverage, severity, rasterisation) | `python -m pytest tests/test_scoring.py` | 48 | all pass |
 | Tracking and counting logic | `python -m pytest tests/test_tracking.py` | 28 | all pass |
 | Live detection helpers (source parsing, unique counting, names) | `python -m pytest tests/test_live_detect.py` | 6 | all pass |
+| Re-export of finished classification runs | `python -m pytest tests/test_classification_export.py` | 2 | all pass |
 | Backend API (fake model) | `python -m pytest backend/tests` | 34 | all pass |
 | Frontend utilities | `npm --prefix frontend test` | 6 | all pass |
-| **Total** | `python -m pytest tests backend/tests -q` + `npm --prefix frontend test` | **122** | **all pass** |
+| **Total** | `python -m pytest tests backend/tests -q` + `npm --prefix frontend test` | **124** | **all pass** |
 
 What the backend tests cover:
 - Responses: field completeness, coverage, severity, detections and recycling advice.
