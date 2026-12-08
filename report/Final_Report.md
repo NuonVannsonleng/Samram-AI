@@ -446,6 +446,8 @@ The frontend has six pages:
 
 API calls are kept in one service module, and every page handles loading, empty and error states.
 
+For demonstrations there is also a live mode (`scripts/live_detect.py`). It reads a laptop webcam, a phone camera stream or a video file and draws each litter item's box (and outline with the segmentation model), its class name, confidence and track ID in real time. ByteTrack follows items between frames, and a panel shows how many *different* items of each class have been seen. It uses the same tracker settings as Level 4. [[PENDING: frame rate on the laptop CPU with the final model.]]
+
 ## 5.9 Geographic Visualisation
 
 A report appears on the map only after the user confirms a location, either the photo's own GPS position or a point clicked on the map. A GPS position of (0, 0) is treated as missing. Nearby reports are grouped into hotspot cells of about 550 m. The map shows how many of the matching reports have a location, so it is clear that unlocated reports are not shown.
@@ -559,7 +561,7 @@ Answer each question in two to four sentences that state the measured difference
 
 [[PENDING: table of batch-1 latency on the T4 GPU and on CPU for D1, D2, D4 and S1, and video processing FPS for T1 (CPU vs GPU). Comment on whether the application is usable without a GPU.]]
 
-Software testing results are summarised in Appendix C. All 116 automated tests pass, and the end-to-end check against a running server passed 30 of 30 checks with development models.
+Software testing results are summarised in Appendix C. All 122 automated tests pass, and the end-to-end check against a running server passed 30 of 30 checks with development models.
 
 ## 6.10 Limitations
 
@@ -681,9 +683,10 @@ Table: Automated test suites (all passing on 2026-11-27)
 |---|---|
 | Scoring: coverage, severity, rasterisation | 48 |
 | Tracking and counting logic | 28 |
+| Live detection helpers | 6 |
 | Backend API with a fake model | 34 |
 | Frontend utilities | 6 |
-| **Total** | **116** |
+| **Total** | **122** |
 
 The end-to-end check (`scripts/e2e_check.py`) sends real HTTP requests to a running server. It passed 30 of 30 checks with development models. Training checkpoint recovery was tested by stopping runs and resuming them: YOLO continued from epoch 9 to 12, and classification continued from its saved checkpoint. Details are in `report/test_results.md`.
 

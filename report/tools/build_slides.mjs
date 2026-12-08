@@ -297,11 +297,11 @@ add("System", "Web application demonstration", (s) => {
   s.addText("Web application", { placeholder: "title" });
   const pages = [["Image analysis", "Upload, masks and boxes, coverage, severity, recycling advice"], ["Video analysis", "Background job, tracked video, unique counts per class"],
     ["Litter map", "Only user-confirmed locations; colour by severity; filters"], ["Analytics", "Categories, severity, reports over time, hotspots"],
-    ["Model performance", "Measured results from the experiment files"], ["Reliability", "116 automated tests; 30/30 end-to-end checks"]];
+    ["Model performance", "Measured results from the experiment files"], ["Reliability", "122 automated tests; 30/30 end-to-end checks"]];
   pages.forEach(([t, b], i) => card(s, 0.6 + (i % 3) * 4.12, 1.5 + Math.floor(i / 3) * 2.2, 3.88, 1.9, t, b, { size: 16 }));
   s.addText("Live demo →", { x: 0.6, y: 6.0, w: 12.1, h: 0.5, fontSize: 18, bold: true, color: C.accent2, isTextBox: true, margin: 0 });
 }, "Now a short live demo. [Switch to the browser.] I upload a photo, the app shows masks, the coverage and the severity, and recycling advice for each item. The photo has GPS, but the app only suggests it — I confirm, and it appears on the map. Then the video page with track IDs. If the demo fails, we have the recorded video as backup.",
-"Software: 116 automated tests pass; 30/30 end-to-end checks against the running server (development models).");
+"Software: 122 automated tests pass; 30/30 end-to-end checks against the running server (development models).");
 
 add("Results", "Experimental results", (s) => {
   s.addText("Experimental results", { placeholder: "title" });

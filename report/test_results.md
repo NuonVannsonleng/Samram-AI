@@ -12,9 +12,10 @@ Ultralytics 8.4.219, FastAPI 0.165, SQLAlchemy 2.1, Node.js 24, React 18.3, Vite
 |---|---|---|---|
 | Scoring (coverage, severity, rasterisation) | `python -m pytest tests/test_scoring.py` | 48 | all pass |
 | Tracking and counting logic | `python -m pytest tests/test_tracking.py` | 28 | all pass |
+| Live detection helpers (source parsing, unique counting, names) | `python -m pytest tests/test_live_detect.py` | 6 | all pass |
 | Backend API (fake model) | `python -m pytest backend/tests` | 34 | all pass |
 | Frontend utilities | `npm --prefix frontend test` | 6 | all pass |
-| **Total** | `python -m pytest tests backend/tests -q` + `npm --prefix frontend test` | **116** | **all pass** |
+| **Total** | `python -m pytest tests backend/tests -q` + `npm --prefix frontend test` | **122** | **all pass** |
 
 What the backend tests cover:
 - Responses: field completeness, coverage, severity, detections and recycling advice.
@@ -92,6 +93,10 @@ The same video, processed through the app, gave exactly the same counts as `scri
 | 10 | Stop and restart the backend | reports still there; app usable | |
 
 - [ ] Full Colab runs of notebooks 00–04, including one real disconnect and resume.
+
+## 5b. Live detection (2026-12-08)
+
+`scripts/live_detect.py` was run on a 3 s test clip with the pretrained COCO `yolov8n-seg.pt` (pipeline check only, not a litter model): boxes, outlines, class names, confidences, track IDs and the unique-item panel were drawn correctly; 90 frames, 6 unique objects (5 people, 1 bus), about 18 FPS on the laptop CPU. A live webcam and a phone stream still need to be tried with the trained model.
 
 ## 6. Not tested (known gaps)
 

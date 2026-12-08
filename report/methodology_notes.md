@@ -229,3 +229,9 @@ Suggested figures: detections-per-frame vs cumulative unique tracks (timeline pl
 3. *How do you avoid fake locations?* EXIF is only suggested; saving needs user confirmation; no default or random coordinates are stored.
 4. *Do the dashboard numbers match the database?* Yes — computed from the records on each request; a test checks it.
 5. *Why is the classifier not used in the app?* Detection/segmentation already gives the class for every object; a second classifier would add latency and was a separate research question (RQ1).
+
+---
+
+## Addendum — Live detection mode
+
+`scripts/live_detect.py` runs the trained detector or segmentation model on a live source (laptop webcam, phone camera stream, or a video file) and draws, in real time, each item's box (and outline for the segmentation model), class name, confidence and track ID. It uses the same ByteTrack settings as Level 4 (`configs/tracking.yaml`). A side panel counts *unique* items per class: tracks seen in at least 3 frames, with the class decided by majority vote. Detections between 0.10 and 0.25 confidence are used by the tracker to keep IDs stable but are not drawn. This is a demonstration feature; counting accuracy is measured offline in Level 4 (T1), not in live mode. Tested on a recorded clip with a pretrained COCO model (pipeline check); the live frame rate with the final model is still to be measured.

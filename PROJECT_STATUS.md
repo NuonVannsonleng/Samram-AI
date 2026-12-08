@@ -101,7 +101,7 @@ Last updated: 2026-11-27
 - [x] Run now on the real dataset statistics: class imbalance 4.2:1 (other plastic 1,063 vs glass 254 objects), 91% of cigarette butts tiny; figure `fig_dataset_classes_sizes.png`. All 39 comparison rows pending (no trained models yet)
 - [x] Tested on the sample-run metrics (scratch copy) including the statistical tests and every figure
 - [x] `scripts/e2e_check.py`: 30 end-to-end checks against the running server — 30/30 pass with the sample models
-- [x] Start-up tests (no weights / wrong path), restart recovery; 116 automated tests pass in total
+- [x] Start-up tests (no weights / wrong path), restart recovery; 122 automated tests pass in total (incl. 6 for live detection)
 - [x] `report/test_results.md`, `report/limitations.md` (threats to validity, model/data/system limits, ethics)
 - [ ] After the Colab runs: copy `experiments/` outputs and classification `test_predictions.csv` files, re-run `python scripts/final_analysis.py --predictions <folder>`, write the RQ answers from `final_results.json`
 - [ ] Run `scripts/e2e_check.py` with the final weights; complete the manual browser checklist

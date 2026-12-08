@@ -63,6 +63,22 @@ pip install -r requirements.txt
 python scripts/check_environment.py
 ```
 
+## Live detection (webcam, phone camera or video)
+
+Shows trash with its name, confidence and a track ID in real time, plus a running count of unique items per class.
+
+```powershell
+python scripts/live_detect.py --weights models/detection/D1_yolov8n_taco_640_YYYYMMDD.pt
+```
+
+- `--source 0` laptop webcam (default; try `1` for a second camera)
+- `--source http://<phone-ip>:8080/video` phone camera, e.g. with the Android app "IP Webcam" on the same Wi-Fi
+- `--source clip.mp4 --save result.mp4` a recorded video, saving the annotated result
+- a segmentation model (`S1_...pt`) also draws each item's outline
+- keys: `q` quit, space pause, `s` screenshot (saved to `experiments/predictions/live/`)
+
+The window needs the full OpenCV package: `pip install opencv-python` (the `-headless` build in requirements.txt has no window support; use `--no-show --save out.mp4` there).
+
 ## Web application
 
 FastAPI backend (`backend/`) + React/TypeScript dashboard (`frontend/`). Pages: Overview, Image analysis, Video analysis, Litter map, Analytics, Model performance.
