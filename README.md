@@ -68,7 +68,7 @@ python scripts/check_environment.py
 Shows trash with its name, confidence and a track ID in real time, plus a running count of unique items per class.
 
 ```powershell
-python scripts/live_detect.py --weights models/detection/D1_yolov8n_taco_640_YYYYMMDD.pt
+python scripts/live_detect.py --weights models/detection/D1_yolov8n_taco_640_20261201.pt
 ```
 
 - `--source 0` laptop webcam (default; try `1` for a second camera)
@@ -86,8 +86,8 @@ FastAPI backend (`backend/`) + React/TypeScript dashboard (`frontend/`). Pages: 
 **1. Model weights.** Download the trained weights from `MyDrive/samram-ai/models/` into `models/` (git-ignored), copy `.env.example` to `.env` and set:
 
 ```
-SAMRAM_SEG_WEIGHTS=models/segmentation/S1_yolov8n-seg_taco_640_YYYYMMDD.pt
-SAMRAM_DET_WEIGHTS=models/detection/D1_yolov8n_taco_640_YYYYMMDD.pt
+SAMRAM_SEG_WEIGHTS=models/segmentation/S1_yolov8n-seg_taco_640_20261208.pt
+SAMRAM_DET_WEIGHTS=models/detection/D1_yolov8n_taco_640_20261201.pt
 ```
 
 Without weights the app still starts; `/api/health` reports the missing model and analysis requests return 503.

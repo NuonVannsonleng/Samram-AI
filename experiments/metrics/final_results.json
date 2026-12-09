@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 13:13 UTC",
+ "generated_at": "2026-12-09 13:10 UTC",
  "source": "experiments/metrics",
  "dataset_summary": {
   "seed": 42,
@@ -421,7 +421,7 @@
    "research_question": "RQ3",
    "baseline": "S1",
    "variant": "S3",
-   "baseline_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
    "variant_run": "",
    "metric": "cambodia_mask_map50",
    "higher_is_better": true,
@@ -430,7 +430,7 @@
    "difference": null,
    "relative_change_pct": null,
    "variant_better": null,
-   "status": "pending: S1, S3 not run",
+   "status": "pending: S3 not run",
    "notes": ""
   },
   {
@@ -439,7 +439,7 @@
    "research_question": "RQ3",
    "baseline": "S1",
    "variant": "S3",
-   "baseline_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
    "variant_run": "",
    "metric": "cambodia_mask_map50_95",
    "higher_is_better": true,
@@ -448,7 +448,7 @@
    "difference": null,
    "relative_change_pct": null,
    "variant_better": null,
-   "status": "pending: S1, S3 not run",
+   "status": "pending: S3 not run",
    "notes": ""
   },
   {
@@ -457,16 +457,16 @@
    "research_question": "RQ3",
    "baseline": "S1",
    "variant": "S3",
-   "baseline_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
    "variant_run": "",
    "metric": "test_mask_map50",
    "higher_is_better": true,
-   "baseline_value": null,
+   "baseline_value": 0.1994,
    "variant_value": null,
    "difference": null,
    "relative_change_pct": null,
    "variant_better": null,
-   "status": "pending: S1, S3 not run",
+   "status": "pending: S3 not run",
    "notes": ""
   },
   {
@@ -547,16 +547,16 @@
    "research_question": "RQ4",
    "baseline": "boxes",
    "variant": "masks",
-   "baseline_run": "",
-   "variant_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
+   "variant_run": "S1_yolov8n-seg_taco_640_20261208",
    "metric": "mae_coverage",
    "higher_is_better": false,
-   "baseline_value": null,
-   "variant_value": null,
-   "difference": null,
-   "relative_change_pct": null,
-   "variant_better": null,
-   "status": "pending: S1 coverage evaluation not run",
+   "baseline_value": 3.4962,
+   "variant_value": 1.4493,
+   "difference": -2.0469,
+   "relative_change_pct": -58.5,
+   "variant_better": true,
+   "status": "measured",
    "notes": "Same model and images; only the area estimate differs. MAE in percentage points."
   },
   {
@@ -565,16 +565,16 @@
    "research_question": "RQ4",
    "baseline": "boxes",
    "variant": "masks",
-   "baseline_run": "",
-   "variant_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
+   "variant_run": "S1_yolov8n-seg_taco_640_20261208",
    "metric": "bias_coverage",
    "higher_is_better": null,
-   "baseline_value": null,
-   "variant_value": null,
-   "difference": null,
-   "relative_change_pct": null,
+   "baseline_value": 1.8267,
+   "variant_value": -0.85,
+   "difference": -2.6767,
+   "relative_change_pct": -146.5,
    "variant_better": null,
-   "status": "pending: S1 coverage evaluation not run",
+   "status": "measured",
    "notes": "Same model and images; only the area estimate differs. MAE in percentage points."
   },
   {
@@ -583,16 +583,16 @@
    "research_question": "RQ4",
    "baseline": "boxes",
    "variant": "masks",
-   "baseline_run": "",
-   "variant_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
+   "variant_run": "S1_yolov8n-seg_taco_640_20261208",
    "metric": "pixel_iou",
    "higher_is_better": true,
-   "baseline_value": null,
-   "variant_value": null,
-   "difference": null,
-   "relative_change_pct": null,
-   "variant_better": null,
-   "status": "pending: S1 coverage evaluation not run",
+   "baseline_value": 0.4475,
+   "variant_value": 0.6323,
+   "difference": 0.1848,
+   "relative_change_pct": 41.3,
+   "variant_better": true,
+   "status": "measured",
    "notes": "Same model and images; only the area estimate differs. MAE in percentage points."
   },
   {
@@ -601,16 +601,16 @@
    "research_question": "RQ4",
    "baseline": "boxes",
    "variant": "masks",
-   "baseline_run": "",
-   "variant_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
+   "variant_run": "S1_yolov8n-seg_taco_640_20261208",
    "metric": "severity_accuracy",
    "higher_is_better": true,
-   "baseline_value": null,
-   "variant_value": null,
-   "difference": null,
-   "relative_change_pct": null,
-   "variant_better": null,
-   "status": "pending: S1 coverage evaluation not run",
+   "baseline_value": 0.64,
+   "variant_value": 0.7133,
+   "difference": 0.0733,
+   "relative_change_pct": 11.5,
+   "variant_better": true,
+   "status": "measured",
    "notes": "Same model and images; only the area estimate differs. MAE in percentage points."
   },
   {
@@ -745,16 +745,16 @@
    "research_question": "RQ2",
    "baseline": "cpu",
    "variant": "gpu",
-   "baseline_run": "",
-   "variant_run": "",
+   "baseline_run": "S1_yolov8n-seg_taco_640_20261208",
+   "variant_run": "S1_yolov8n-seg_taco_640_20261208",
    "metric": "latency_ms_batch1",
    "higher_is_better": false,
-   "baseline_value": null,
-   "variant_value": null,
-   "difference": null,
-   "relative_change_pct": null,
-   "variant_better": null,
-   "status": "pending: S1 not evaluated",
+   "baseline_value": 122.17,
+   "variant_value": 15.09,
+   "difference": -107.08,
+   "relative_change_pct": -87.6,
+   "variant_better": true,
+   "status": "measured",
    "notes": "Colab T4 GPU vs Colab CPU; local CPUs differ."
   },
   {
@@ -777,7 +777,22 @@
   }
  ],
  "classification_tests": null,
- "coverage_test": null,
+ "coverage_test": {
+  "images": 150,
+  "mae_box": 3.496,
+  "mae_mask": 1.449,
+  "mae_difference_mask_minus_box": -2.047,
+  "ci95": [
+   -2.938,
+   -1.318
+  ],
+  "wilcoxon_abs_error": {
+   "n": 150,
+   "statistic": 1630.0,
+   "p_value": 0.0
+  },
+  "mask_better_on_images_percent": 72.0
+ },
  "counting_test": null,
  "per_class_vs_frequency": {
   "D1": {
@@ -794,6 +809,25 @@
    },
    "spearman_train_instances_vs_ap50": 0.119,
    "p_value": 0.7789,
+   "spearman_tiny_share_vs_ap50": -0.619,
+   "p_value_tiny": 0.1017,
+   "n_classes": 8,
+   "note": "8 classes only: a correlation is indicative, not conclusive."
+  },
+  "S1": {
+   "run": "S1_yolov8n-seg_taco_640_20261208",
+   "ap50": {
+    "plastic_bottle": 0.3323,
+    "plastic_bag_film": 0.2451,
+    "other_plastic": 0.3215,
+    "can_metal": 0.3766,
+    "paper_cardboard": 0.1529,
+    "glass": 0.0706,
+    "cigarette_butt": 0.0122,
+    "other": 0.0841
+   },
+   "spearman_train_instances_vs_ap50": 0.048,
+   "p_value": 0.9108,
    "spearman_tiny_share_vs_ap50": -0.619,
    "p_value_tiny": 0.1017,
    "n_classes": 8,
@@ -833,6 +867,39 @@
      "gt": 55
     }
    ]
+  },
+  "S1": {
+   "run": "S1_yolov8n-seg_taco_640_20261208",
+   "false_positive_types": {
+    "fp_background": 78,
+    "fp_wrong_class": 103,
+    "fp_poor_localisation": 12,
+    "fp_duplicate": 7
+   },
+   "most_common_false_positive": "fp_wrong_class",
+   "recall_by_size": {
+    "tiny": 0.0548,
+    "small": 0.2244,
+    "medium": 0.4191,
+    "large": 0.4857
+   },
+   "lowest_recall_classes": [
+    {
+     "class": "cigarette_butt",
+     "recall": 0.0,
+     "gt": 53
+    },
+    {
+     "class": "glass",
+     "recall": 0.0625,
+     "gt": 32
+    },
+    {
+     "class": "other",
+     "recall": 0.1091,
+     "gt": 55
+    }
+   ]
   }
  },
  "research_questions": {
@@ -857,7 +924,7 @@
   "RQ2": {
    "question": "What is the trade-off between detection accuracy and computational efficiency?",
    "status": "answerable",
-   "measured_comparisons": 11,
+   "measured_comparisons": 12,
    "total_comparisons": 13,
    "evidence": [
     "YOLOv8n vs YOLOv8s: test_box_map50_95 D1=0.1221 vs D2=0.1299 (diff +0.0078)",
@@ -870,7 +937,8 @@
     "Image size 640 vs 1024: test_coco_ap_small D1=0.0942 vs D4=0.1085 (diff +0.0143)",
     "Image size 640 vs 1024: latency_ms_cpu D1=95.39 vs D4=210.8 (diff +115.4)",
     "Image size 640 vs 1024: latency_ms_gpu D1=12.26 vs D4=16.65 (diff +4.39)",
-    "CPU vs GPU inference (D1): latency_ms_batch1 cpu=95.39 vs gpu=12.26 (diff -83.13)"
+    "CPU vs GPU inference (D1): latency_ms_batch1 cpu=95.39 vs gpu=12.26 (diff -83.13)",
+    "CPU vs GPU inference (S1): latency_ms_batch1 cpu=122.2 vs gpu=15.09 (diff -107.1)"
    ]
   },
   "RQ3": {
@@ -882,10 +950,15 @@
   },
   "RQ4": {
    "question": "Does instance segmentation provide more accurate visible litter coverage estimates than bounding boxes?",
-   "status": "pending",
-   "measured_comparisons": 0,
+   "status": "answerable",
+   "measured_comparisons": 4,
    "total_comparisons": 4,
-   "evidence": []
+   "evidence": [
+    "Bounding-box vs segmentation coverage (S1): mae_coverage boxes=3.496 vs masks=1.449 (diff -2.047)",
+    "Bounding-box vs segmentation coverage (S1): bias_coverage boxes=1.827 vs masks=-0.85 (diff -2.677)",
+    "Bounding-box vs segmentation coverage (S1): pixel_iou boxes=0.4475 vs masks=0.6323 (diff +0.1848)",
+    "Bounding-box vs segmentation coverage (S1): severity_accuracy boxes=0.64 vs masks=0.7133 (diff +0.0733)"
+   ]
   },
   "RQ5": {
    "question": "How effectively can object tracking reduce repeated counting in video footage?",
@@ -899,6 +972,7 @@
   "fig_dataset_classes_sizes.png",
   "fig_rq1_classification.png",
   "fig_rq2_accuracy_vs_latency.png",
+  "fig_rq4_coverage.png",
   "fig_cpu_vs_gpu.png",
   "fig_class_imbalance_vs_ap.png"
  ]

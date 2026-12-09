@@ -17,7 +17,7 @@ We acknowledge the creators of the open datasets used in this work: the TACO dat
 
 # Abstract {front}
 
-Visible litter on streets, markets and riverbanks is a daily environmental problem in Phnom Penh, but there is little data on where it accumulates and what it consists of. This project, Samram AI, builds and evaluates a computer vision system that analyses photos and short videos of litter. The work is organised as four progressive AI levels, each answering a harder question: image classification of single litter objects (a custom convolutional neural network trained from scratch compared with transfer learning from MobileNetV2 and EfficientNet-B0), object detection with YOLOv8, instance segmentation with YOLOv8-seg to measure the share of the image covered by litter and derive a severity level, and multi-object tracking with ByteTrack to count each litter item in a video only once. Models are trained on the public TACO dataset, mapped from 60 to 8 waste classes, and complemented by a locally collected Cambodian dataset that is used to test whether local data improves performance in Cambodian scenes. All data splits are group-aware to prevent leakage, and every experiment is logged with a fixed seed and configuration. The trained models are deployed in a full-stack web application (FastAPI and React) with image and video analysis, a map of user-confirmed report locations, an analytics dashboard and a page that displays the measured experiment results. On TACO litter crops, transfer learning raised the test macro-F1 from 0.242 (CNN trained from scratch) to 0.587 (MobileNetV2) and 0.674 (EfficientNet-B0); on the cleaner TrashNet photos the gain was smaller (0.642 to 0.832). The YOLOv8n detector reached a test mAP50 of 0.181; a larger input (1,024 px) raised it to 0.222 at 2.2 times the CPU latency, while the larger YOLOv8s model gained less than 0.01. Tiny objects such as cigarette butts and glass fragments were almost never detected. [[PENDING: coverage (RQ4) and counting (RQ5) results.]] The report discusses the limitations of the data, the metrics and the severity heuristic, and outlines how the system could support community clean-up efforts in Cambodia.
+Visible litter on streets, markets and riverbanks is a daily environmental problem in Phnom Penh, but there is little data on where it accumulates and what it consists of. This project, Samram AI, builds and evaluates a computer vision system that analyses photos and short videos of litter. The work is organised as four progressive AI levels, each answering a harder question: image classification of single litter objects (a custom convolutional neural network trained from scratch compared with transfer learning from MobileNetV2 and EfficientNet-B0), object detection with YOLOv8, instance segmentation with YOLOv8-seg to measure the share of the image covered by litter and derive a severity level, and multi-object tracking with ByteTrack to count each litter item in a video only once. Models are trained on the public TACO dataset, mapped from 60 to 8 waste classes, and complemented by a locally collected Cambodian dataset that is used to test whether local data improves performance in Cambodian scenes. All data splits are group-aware to prevent leakage, and every experiment is logged with a fixed seed and configuration. The trained models are deployed in a full-stack web application (FastAPI and React) with image and video analysis, a map of user-confirmed report locations, an analytics dashboard and a page that displays the measured experiment results. On TACO litter crops, transfer learning raised the test macro-F1 from 0.242 (CNN trained from scratch) to 0.587 (MobileNetV2) and 0.674 (EfficientNet-B0); on the cleaner TrashNet photos the gain was smaller (0.642 to 0.832). The YOLOv8n detector reached a test mAP50 of 0.181; a larger input (1,024 px) raised it to 0.222 at 2.2 times the CPU latency, while the larger YOLOv8s model gained less than 0.01. Tiny objects such as cigarette butts and glass fragments were almost never detected. Instance segmentation estimated the visible litter coverage with a mean absolute error of 1.45 percentage points, against 3.50 for bounding boxes from the same model (paired 95% CI of the difference 1.32–2.94, p < 0.001), and rated 71% of test photos at the same severity as the ground truth. [[PENDING: counting results (RQ5).]] The report discusses the limitations of the data, the metrics and the severity heuristic, and outlines how the system could support community clean-up efforts in Cambodia.
 
 **Keywords:** computer vision, deep learning, litter detection, YOLOv8, instance segmentation, ByteTrack, transfer learning, Cambodia
 
@@ -223,6 +223,7 @@ Table: Planned experiments and the factor each one changes
 | D3 | YOLOv8n | TACO + Cambodian | 640 | D1 | RQ3 |
 | D4 | YOLOv8n | TACO | 1,024 | D1 | RQ2 |
 | S1 | YOLOv8n-seg | TACO | 640 | boxes of S1 and D1 | RQ4 |
+| S2 | YOLOv8s-seg | TACO | 640 | S1 | model size (optional) |
 | S3 | YOLOv8n-seg | TACO + Cambodian | 640 | S1 | RQ3 |
 | T1 | best detector + ByteTrack | — (own clips, test only) | 640 | frame-by-frame counting | RQ5 |
 
@@ -573,19 +574,44 @@ The D1 training losses fall steadily. Validation mAP levels off around epoch 60�
 
 ## 6.4 Segmentation Results and Coverage (RQ4)
 
-Table: Level 3 results (S1, TACO test split)
+Table: Level 3 segmentation results (TACO test split, 150 images)
 
-| Metric | Value |
-|---|---|
-| Mask mAP50 / mAP50-95 | [[PENDING]] |
-| Box mAP50 / mAP50-95 | [[PENDING]] |
-| Coverage MAE, masks (percentage points) | [[PENDING]] |
-| Coverage MAE, boxes of the same model | [[PENDING]] |
-| Coverage MAE, D1 boxes | [[PENDING]] |
-| Ground-truth boxes vs ground-truth masks (inherent box error) | [[PENDING]] |
-| Severity agreement with ground truth (masks / boxes) | [[PENDING]] |
+| Run | Model | Mask mAP50 | Mask mAP50-95 | Box mAP50 | GPU ms | CPU ms | Params (M) |
+|---|---|---|---|---|---|---|---|
+| S1 | YOLOv8n-seg | 0.199 | 0.129 | 0.210 | 15.1 | 122.2 | 3.39 |
+| S2 | YOLOv8s-seg | 0.208 | 0.142 | 0.209 | 16.4 | 361.0 | 11.79 |
 
-[[PENDING: coverage figure (fig_rq4_coverage.png), the paired bootstrap CI and Wilcoxon p-value of the per-image error difference (final_results.json → coverage_test), severity confusion matrix, and overlay examples where masks and boxes disagree.]]
+Both runs trained for the full 100 epochs; S1's best epoch was the last one (S2: 82), so S1 might gain slightly from longer training. As with detection, the larger model added little accuracy (+0.008 mask mAP50) for three times the CPU time. S1 is therefore the model used in the application.
+
+Table: Visible coverage and severity against the ground truth (150 test images; mean true coverage 5.79%)
+
+| Coverage estimated from | MAE (percentage points) | Bias | Pixel IoU | Pearson r | Severity agreement |
+|---|---|---|---|---|---|
+| S1 masks | **1.45** | −0.85 | **0.63** | **0.91** | **71.3%** |
+| S1 boxes (same detections) | 3.50 | +1.83 | 0.45 | 0.84 | 64.0% |
+| D1 boxes (detector) | 5.14 | +3.02 | 0.41 | 0.68 | 66.0% |
+| Ground-truth boxes vs ground-truth masks | 3.30 | — | — | — | — |
+
+**Masks vs boxes (RQ4).** With the same model and the same detections, masks estimated coverage with less than half the error of boxes. The paired comparison per image shows:
+- The mask error is lower by 2.05 percentage points (bootstrap 95% CI 1.32 to 2.94).
+- The Wilcoxon signed-rank test gives p < 0.001.
+- Masks were closer to the truth on 72% of the images.
+
+Boxes are biased upwards (+1.83) because they include the background around bottles lying diagonally, crumpled bags and other irregular shapes. The last row shows this is a property of boxes, not of the model: even the hand-drawn ground-truth boxes overestimate coverage by 3.30 points on average, more than half the mean coverage itself. Masks are slightly biased downwards (−0.85) because litter the model misses adds no area.
+
+![Estimated vs ground-truth coverage per test image, and coverage MAE of masks vs boxes (S1)](figures/fig_rq4_coverage.png)
+
+Table: Severity from S1 masks vs severity from the ground truth (rows = ground truth, columns = predicted)
+
+| Ground truth | Clean | Moderate | Dirty |
+|---|---|---|---|
+| Clean (59) | 46 | 13 | 0 |
+| Moderate (59) | 17 | 41 | 1 |
+| Dirty (32) | 4 | 8 | 20 |
+
+Severity errors are almost always one level apart. Only 4 of 150 photos were two levels off, all true Dirty rated Clean. The typical cause is a large object the model misses entirely, such as glass bottles. In one test photo, two beer bottles cover 18.2% of the image, but the model found almost nothing (0.9% coverage), so a Dirty scene was rated Clean.
+
+![S1 masks (coloured) against the ground-truth outlines (white); the bottom-left photo shows the missed glass bottles](figures/fig_s1_overlays.png)
 
 ## 6.5 Tracking Results (RQ5)
 
@@ -642,7 +668,7 @@ Per-class AP50 is almost unrelated to how many training objects a class has (Spe
 - **RQ1:** Transfer learning improved litter classification substantially. On TACO crops, macro-F1 rose from 0.242 (from scratch) to 0.587 (MobileNetV2) and 0.674 (EfficientNet-B0). On TrashNet it rose from 0.642 to 0.832, with half the training epochs. The benefit is largest exactly where data is scarce and images are hard, which is the situation of a student project with local data. [[PENDING: bootstrap confidence intervals and McNemar test, which need the per-crop prediction files from a re-export of notebook 01.]]
 - **RQ2:** For this dataset, input resolution is a better use of extra computation than model size. YOLOv8n at 1,024 px gained +0.041 mAP50 (+22%) for 2.2 times the CPU latency. YOLOv8s at 640 px gained only +0.009 for 2.4 times the latency. On a CPU, YOLOv8n at 640 px (about 10 images per second) is the practical choice for the application. The 1,024 px model is better for offline analysis or with a GPU. These are single runs without confidence intervals, so the D2 difference in particular may be noise.
 - **RQ3:** [[PENDING]]
-- **RQ4:** [[PENDING]]
+- **RQ4:** Yes. Instance segmentation estimated visible coverage more than twice as accurately as bounding boxes from the same model (MAE 1.45 vs 3.50 percentage points; paired 95% CI of the difference 1.32–2.94; p < 0.001). Masks also gave better severity agreement (71% vs 64%). Boxes overestimate coverage by design, by 3.3 points even when drawn by hand. The remaining mask error comes mostly from missed objects, not from imprecise outlines.
 - **RQ5:** [[PENDING]]
 
 
@@ -655,10 +681,12 @@ Table: Inference speed, batch 1 (Colab T4 GPU vs Colab CPU)
 | D1 YOLOv8n, 640 | 12.3 (81.6) | 95.4 (10.5) | 7.8× |
 | D2 YOLOv8s, 640 | 14.4 (69.3) | 226.6 (4.4) | 15.7× |
 | D4 YOLOv8n, 1,024 | 16.7 (60.1) | 210.8 (4.7) | 12.7× |
+| S1 YOLOv8n-seg, 640 | 15.1 (66.3) | 122.2 (8.2) | 8.1× |
+| S2 YOLOv8s-seg, 640 | 16.4 (61.1) | 361.0 (2.8) | 22.1× |
 | C2 MobileNetV2 classifier | 8.1 | 32.2 | 4.0× |
 | C3 EfficientNet-B0 classifier | 9.0 | 34.4 | 3.8× |
 
-The application is usable without a GPU for photos: D1 needs about 0.1 s per image on CPU. For video, about 10 frames per second on CPU is slower than a 30 fps recording, so a 20 s clip takes about a minute; this is why video is processed as a background job. On a GPU, all detectors run faster than real time. [[PENDING: segmentation (S1) latency and tracking FPS (T1).]]
+The application is usable without a GPU for photos: the segmentation model S1 needs about 0.12 s per image on CPU, and D1 about 0.1 s. For video, about 10 frames per second on CPU is slower than a 30 fps recording, so a 20 s clip takes about a minute; this is why video is processed as a background job. On a GPU, all detectors run faster than real time. [[PENDING: tracking FPS (T1).]]
 
 Software testing results are summarised in Appendix C. All 124 automated tests pass, and the end-to-end check against a running server passed 30 of 30 checks with development models.
 
@@ -688,7 +716,7 @@ The project delivered:
 
 ## 7.2 Main Findings
 
-Transfer learning clearly outperformed training from scratch: on TACO litter crops macro-F1 rose from 0.242 to 0.674 (EfficientNet-B0), and on TrashNet from 0.642 to 0.832. For detection, a larger input image helped much more than a larger model (+22% mAP50 for YOLOv8n at 1,024 px vs +5% for YOLOv8s). The dominant failure is tiny objects: only 4% of objects under 0.1% of the image area were found. [[PENDING: the findings for RQ3, RQ4 and RQ5.]]
+Transfer learning clearly outperformed training from scratch: on TACO litter crops macro-F1 rose from 0.242 to 0.674 (EfficientNet-B0), and on TrashNet from 0.642 to 0.832. For detection, a larger input image helped much more than a larger model (+22% mAP50 for YOLOv8n at 1,024 px vs +5% for YOLOv8s). The dominant failure is tiny objects: only 4% of objects under 0.1% of the image area were found. Instance segmentation measured visible coverage more than twice as accurately as boxes (MAE 1.45 vs 3.50 percentage points). [[PENDING: the findings for RQ3 and RQ5.]]
 
 ## 7.3 Environmental Relevance
 

@@ -18,17 +18,17 @@ comparison_id,comparison,research_question,baseline,variant,baseline_run,variant
 4,TACO only vs TACO + Cambodian (detection),RQ3,D1,D3,D1_yolov8n_taco_640_20261201,,cambodia_box_map50,True,,,,,,pending: D3 not run,Primary metric: the held-out Cambodian test subset; TACO test checks that nothing was lost.
 4,TACO only vs TACO + Cambodian (detection),RQ3,D1,D3,D1_yolov8n_taco_640_20261201,,cambodia_box_map50_95,True,,,,,,pending: D3 not run,Primary metric: the held-out Cambodian test subset; TACO test checks that nothing was lost.
 4,TACO only vs TACO + Cambodian (detection),RQ3,D1,D3,D1_yolov8n_taco_640_20261201,,test_box_map50,True,0.1813,,,,,pending: D3 not run,Primary metric: the held-out Cambodian test subset; TACO test checks that nothing was lost.
-4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,,,cambodia_mask_map50,True,,,,,,"pending: S1, S3 not run",
-4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,,,cambodia_mask_map50_95,True,,,,,,"pending: S1, S3 not run",
-4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,,,test_mask_map50,True,,,,,,"pending: S1, S3 not run",
+4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,S1_yolov8n-seg_taco_640_20261208,,cambodia_mask_map50,True,,,,,,pending: S3 not run,
+4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,S1_yolov8n-seg_taco_640_20261208,,cambodia_mask_map50_95,True,,,,,,pending: S3 not run,
+4,TACO only vs TACO + Cambodian (segmentation),RQ3,S1,S3,S1_yolov8n-seg_taco_640_20261208,,test_mask_map50,True,0.1994,,,,,pending: S3 not run,
 5,Image size 640 vs 1024,RQ2,D1,D4,D1_yolov8n_taco_640_20261201,D4_yolov8n_taco_1024_20261201,test_box_map50_95,True,0.1221,0.1591,0.037,30.3,True,measured,D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
 5,Image size 640 vs 1024,RQ2,D1,D4,D1_yolov8n_taco_640_20261201,D4_yolov8n_taco_1024_20261201,test_coco_ap_small,True,0.0942,0.1085,0.0143,15.2,True,measured,D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
 5,Image size 640 vs 1024,RQ2,D1,D4,D1_yolov8n_taco_640_20261201,D4_yolov8n_taco_1024_20261201,latency_ms_cpu,False,95.39,210.8,115.41,121.0,False,measured,D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
 5,Image size 640 vs 1024,RQ2,D1,D4,D1_yolov8n_taco_640_20261201,D4_yolov8n_taco_1024_20261201,latency_ms_gpu,False,12.26,16.65,4.39,35.8,False,measured,D4 uses batch 8 (memory); nbs=64 keeps the effective batch the same.
-6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,mae_coverage,False,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
-6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,bias_coverage,,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
-6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,pixel_iou,True,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
-6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,,,severity_accuracy,True,,,,,,pending: S1 coverage evaluation not run,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,S1_yolov8n-seg_taco_640_20261208,S1_yolov8n-seg_taco_640_20261208,mae_coverage,False,3.4962,1.4493,-2.0469,-58.5,True,measured,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,S1_yolov8n-seg_taco_640_20261208,S1_yolov8n-seg_taco_640_20261208,bias_coverage,,1.8267,-0.85,-2.6767,-146.5,,measured,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,S1_yolov8n-seg_taco_640_20261208,S1_yolov8n-seg_taco_640_20261208,pixel_iou,True,0.4475,0.6323,0.1848,41.3,True,measured,Same model and images; only the area estimate differs. MAE in percentage points.
+6,Bounding-box vs segmentation coverage (S1),RQ4,boxes,masks,S1_yolov8n-seg_taco_640_20261208,S1_yolov8n-seg_taco_640_20261208,severity_accuracy,True,0.64,0.7133,0.0733,11.5,True,measured,Same model and images; only the area estimate differs. MAE in percentage points.
 7,Frame-by-frame (frame_sum) vs tracking counting,RQ5,frame_sum,tracking,,,count_mae,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
 7,Frame-by-frame (frame_sum) vs tracking counting,RQ5,frame_sum,tracking,,,count_mape,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
 7,Frame-by-frame (frame_sum) vs tracking counting,RQ5,frame_sum,tracking,,,count_bias,,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
@@ -36,5 +36,5 @@ comparison_id,comparison,research_question,baseline,variant,baseline_run,variant
 7,Frame-by-frame (frame_max) vs tracking counting,RQ5,frame_max,tracking,,,count_mape,False,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
 7,Frame-by-frame (frame_max) vs tracking counting,RQ5,frame_max,tracking,,,count_bias,,,,,,,pending: T1 not run on clips with manual counts,Error against manual counts of unique items per clip.
 8,CPU vs GPU inference (D1),RQ2,cpu,gpu,D1_yolov8n_taco_640_20261201,D1_yolov8n_taco_640_20261201,latency_ms_batch1,False,95.39,12.26,-83.13,-87.1,True,measured,Colab T4 GPU vs Colab CPU; local CPUs differ.
-8,CPU vs GPU inference (S1),RQ2,cpu,gpu,,,latency_ms_batch1,False,,,,,,pending: S1 not evaluated,Colab T4 GPU vs Colab CPU; local CPUs differ.
+8,CPU vs GPU inference (S1),RQ2,cpu,gpu,S1_yolov8n-seg_taco_640_20261208,S1_yolov8n-seg_taco_640_20261208,latency_ms_batch1,False,122.17,15.09,-107.08,-87.6,True,measured,Colab T4 GPU vs Colab CPU; local CPUs differ.
 8,CPU vs GPU video tracking (T1),RQ2,cpu,gpu,,,processing_fps,True,,,,,,pending: tracking speed benchmark not run,"Detector + ByteTrack per frame, excluding decoding and drawing."

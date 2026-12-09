@@ -98,6 +98,19 @@ All runs on Google Colab (Tesla T4 GPU), seed 42, settings from `configs/trainin
 - **Test mAP50 0.222 · mAP50-95 0.159** · AP small 0.109 · GPU 16.7 ms, CPU 210.8 ms.
 - Largest gains on tiny-object classes (cigarette butt AP50 0.025 → 0.069, glass 0.013 → 0.070).
 
+### S1_yolov8n-seg_taco_640_20261208
+- YOLOv8n-seg (COCO), 640 px, batch 16; 100 epochs (best 100: still improving); 54 min; 3.39 M params.
+- **Test mask mAP50 0.199 · mask mAP50-95 0.129** · box mAP50 0.210 · GPU 15.1 ms, CPU 122.2 ms.
+- Coverage vs ground truth (150 test images): **MAE 1.45 pp** (boxes of the same model 3.50, D1 boxes 5.14;
+  GT boxes vs GT masks 3.30); bias −0.85; pixel IoU 0.63; Pearson 0.91; severity agreement 71.3% (boxes 64.0%).
+  Paired difference mask − box: −2.05 pp, 95% CI −2.94 … −1.32, Wilcoxon p < 0.001; masks better on 72% of images.
+- Count MAE 2.07 (bias −1.29: under-counts). Errors: 0% recall for cigarette butts, 6% glass.
+
+### S2_yolov8s-seg_taco_640_20261208
+- YOLOv8s-seg, 640 px; 100 epochs (best 82); 59 min; 11.79 M params.
+- Test mask mAP50 0.208 · mask mAP50-95 0.142 · GPU 16.4 ms, **CPU 361.0 ms** (3× S1).
+- Coverage MAE 1.61 pp (boxes 3.52); severity agreement 76.0% (boxes 68.0%); count MAE 1.78.
+
 ### Pending
-D3 (needs Cambodian data), S1–S3 (notebook 03), T1/T2 (notebook 04 + clips). Optional: re-run notebook 01
+D3 (needs Cambodian data), S3 (needs Cambodian data), T1/T2 (notebook 04 + clips). Optional: re-run notebook 01
 (CPU runtime is enough) to export the per-crop predictions for the RQ1 confidence intervals.

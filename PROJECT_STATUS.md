@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-27
 
-## Current phase: results coming in — notebooks 00–02 done (C1, C2, C3, C1-TN, C2-TN, D1, D2, D4); segmentation (03), tracking (04) and Cambodian data pending
+## Current phase: results coming in — notebooks 00–03 done (C1–C3, C1-TN, C2-TN, D1, D2, D4, S1, S2; RQ1, RQ2, RQ4 answered); tracking (04) and Cambodian data (RQ3) pending
 
 | Phase | Week | Status |
 |---|---|---|
